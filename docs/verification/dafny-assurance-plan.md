@@ -64,7 +64,15 @@ Pin the Dafny toolchain and run verification on every relevant change. Proof fai
 
 A proof is accepted only after successful verification, independent inspection of the model and assumptions, link to requirement IDs, and a documented implementation correspondence plus runtime tests. Community and News proofs must additionally be checked against the provider adapter's real role synchronization, private-feed filtering, cache behavior and notification delivery paths.
 
-## 8. References
+## 8. Related specifications
+
+- [Functional requirements](../software-specification/02-functional-and-non-functional-requirements.md)
+- [Security and privacy](../software-specification/07-security-and-privacy-specification.md)
+- [Community platform](../community/community-platform-specification.md)
+- [News and updates](../news/news-and-updates-specification.md)
+- [Language and proof-tool baseline](../architecture/language-and-proof-baseline.md)
+
+## 9. References
 
 - https://dafny.org/dafny/
 - https://dafny.org/dafny/DafnyRef/DafnyRef
