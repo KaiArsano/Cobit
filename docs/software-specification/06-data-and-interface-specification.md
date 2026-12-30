@@ -52,7 +52,28 @@ A listing must be machine-readable. The manifest schema should support:
 
 Manifests are untrusted input. Validate size, schema, URLs, identifiers and referenced artifacts before storage or display. Never trust a publisher-provided scan badge without checking its origin and subject digest.
 
-## 5. Interfaces
+## 5. GitHub catalogue adapter
+
+GitHub is an external source for public discovery metadata; it is not the authority for Cobit's own users, collections, review records or publication workflow. The adapter is read-only for public repository discovery in the MVP.
+
+The normalized listing record SHOULD retain:
+- provider identifier (`github`), immutable repository ID, canonical `owner/repo`, repository URL and default branch;
+- repository name, description, topics, primary language, owner login/type/avatar URL, detected licence, star count, fork count and source update timestamp;
+- metadata fetch timestamp, API version, ETag/Last-Modified validators and sync status;
+- selected immutable source ref (release tag and resolved commit SHA, or default-branch commit SHA);
+- upstream release ID/tag/name/published time/prerelease state and release notes reference;
+- release asset ID/name/content type/size/browser download URL and optional upstream digest;
+- source archive URL and exact ref used to generate it.
+
+The source repository identity MUST be keyed by GitHub's immutable repository ID, not only by its mutable name or URL. A rename or owner transfer must update the canonical URL without creating a duplicate listing. Deleted, private or inaccessible repositories must be marked unavailable/stale rather than silently served from a misleading cached state.
+
+Metadata and assets have different lifecycles. Cache public metadata with ETag/Last-Modified conditional requests and an explicit freshness timestamp. Do not poll every repository continuously. Prefer user-triggered refresh and bounded scheduled refresh for popular entries; use webhooks only where the upstream authorization and event model make them appropriate. Follow GitHub rate-limit responses and backoff instructions. Never share personal access tokens or use multiple tokens to evade limits.
+
+Cobit MUST link directly to GitHub-provided release asset URLs and archive endpoints. The MVP MUST NOT proxy large binaries through the Cobit application, store duplicate copies of upstream release files, or alter release assets. An optional future artifact mirror requires a separate legal, licensing, integrity, storage and takedown review.
+
+Repository descriptions, README excerpts and release notes remain attributed upstream content. Persist the source URL, retrieval time and content provenance. Do not copy GitHub user personal data into unrelated Cobit features or use it for unsolicited outreach.
+
+## 6. Interfaces
 
 - Forgejo: documented REST API, OAuth and supported webhooks.
 - Cobit BFF: versioned JSON APIs; every route performs server-side authorization.
