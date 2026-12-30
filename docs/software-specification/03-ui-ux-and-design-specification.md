@@ -49,6 +49,8 @@ A listing card should communicate: name, category, short purpose, skill level, p
 
 The catalogue should have accessible filters for intended use, experience level, language/platform, package type, maintenance status and licence. Ranking must not be secretly determined by paid placement. Sponsored or promoted listings, if ever supported, must be clearly disclosed.
 
+A GitHub-imported card MUST display the upstream repository owner, a clear **Open original repository** link, GitHub star/fork counts with labels, the detected licence and the metadata sync time. Show an app icon only when the source image is identified as a project icon; otherwise show a neutral category icon and place the GitHub account avatar beside the maintainer attribution. The primary button MUST describe the actual action: **Install**, **Download release**, or **Download source (.zip)**. Never call a source-code archive an installer.
+
 ## 6. Advanced developer experience
 
 Repository pages must provide direct access to source browsing, branches, commits, pull requests, issue tracking, workflows and settings. Advanced actions should remain available through keyboard navigation and direct links.
