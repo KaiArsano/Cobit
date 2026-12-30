@@ -98,7 +98,7 @@ export function ModelDetail({ owner, repo }: { owner: string; repo: string }) {
     return rank(a) - rank(b) || a.path.localeCompare(b.path);
   }), [files]);
   const license = model ? modelLicense(model) : null;
-  const hasSafetensors = orderedFiles.some((file) => file.path.toLowerCase().endsWith(".safetensors"));
+  const hasSafetensors = (model?.safetensors?.total ?? 0) > 0 || orderedFiles.some((file) => file.path.toLowerCase().endsWith(".safetensors"));
   const command = model?.sha
     ? "hf download " + modelId + " --revision " + model.sha + " --local-dir ./" + repo.replace(/[^A-Za-z0-9._-]/g, "-")
     : "";
@@ -166,8 +166,8 @@ export function ModelDetail({ owner, repo }: { owner: string; repo: string }) {
       </section>
 
       {!license && <div className="notice notice-warn"><strong>No licence detected.</strong> Repository visibility does not grant permission to reuse, modify or redistribute this model. Review its original model card and terms.</div>}
-      {gated && <div className="notice notice-warn">This model has access restrictions. You must obtain access from its publisher on Hugging Face and use your own authorized session. Cobit does not collect or store Hub access tokens.</div>}
-      {!hasSafetensors && <div className="notice notice-warn">No Safetensors weights were found in the loaded file list. Review the file formats carefully before loading model weights.</div>}
+      {gated && <div className="notice notice-warn">This model has access restrictions. You must obtain access from its publisher on Hugging Face and use your own authorized browser or CLI session. Cobit does not collect or store Hub access tokens.</div>}
+      {!hasSafetensors && <div className="notice notice-warn">No Safetensors weights were reported in the current model metadata or loaded file list. Review the file formats carefully before loading model weights.</div>}
       {error && <div className="notice notice-error" role="alert">{error}</div>}
 
       <section className="download-panel">
