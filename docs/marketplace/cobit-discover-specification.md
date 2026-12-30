@@ -52,6 +52,47 @@ Each listing includes:
 - SBOM, artifact digest, signature status and scan evidence when provided or generated;
 - clear limitations and known vulnerabilities where applicable.
 
+### 4.1 GitHub-backed automatic listings
+
+Cobit MUST be able to create a useful Discover listing directly from a public GitHub repository without waiting for its maintainer to submit a Cobit form. A user can paste a repository URL or select a repository surfaced by Discover; Cobit resolves the public repository metadata and creates an automatically generated, unclaimed listing.
+
+The listing MUST identify its origin prominently:
+- application or project name and short description sourced from the repository metadata;
+- category and language/topics derived from available repository metadata;
+- GitHub star and fork counts, labelled explicitly as **GitHub stars** and **GitHub forks**, with a last-synced time; these are popularity signals, not Cobit ratings or security endorsements;
+- upstream owner/organization and repository name, for example `Maintained on GitHub by @owner`;
+- a direct link labelled **Open original GitHub repository**;
+- source-data provenance, sync time and current release/tag/commit reference.
+
+Cobit MUST NOT claim that the displayed repository owner personally wrote every line of code. Prefer wording such as "Upstream repository owner" or "Maintained on GitHub by"; distinguish a user account from an organization account. Automatically imported listings remain marked **Imported from GitHub — not submitted or reviewed by the upstream maintainer** until the repository owner completes a Cobit claim/verification process. Claiming a listing verifies control of the repository account only; it does not establish software safety or authorship of all contributions.
+
+#### Icon and image selection
+
+Use this order:
+1. A project icon explicitly declared by a repository manifest or a maintainer-claimed Cobit listing.
+2. A clearly identified project logo/icon in a conventional repository asset location, after type and content validation.
+3. A neutral category icon when no reliable project image is available.
+
+The GitHub account avatar MUST be shown only as the upstream owner/maintainer avatar, never silently relabelled as the application's logo. If it is used as a visual fallback, its caption must say **Repository owner avatar**. Images are untrusted remote content; sanitize or safely proxy supported formats, reject active content, and provide a neutral fallback.
+
+#### Release and source-download action rules
+
+Cobit reads published GitHub Releases and their uploaded assets. When a published release contains downloadable assets, the listing shows the upstream release version, release date, asset filename, platform/architecture when explicitly declared, file size and digest/signature information when available. Each asset action links directly to the GitHub-provided `browser_download_url`; Cobit does not silently mirror or re-host the binary.
+
+The primary action is selected honestly:
+- **Install** or **Download for [platform]** only when a release asset is identified as an installable package for that platform.
+- **Download release asset** when an asset exists but its install semantics/platform are unknown.
+- If there is no suitable release asset, show **Download source (.zip)** using GitHub's archive for a pinned release tag or commit. Explain that this is a source snapshot, not an installer, may require building, and does not include the Git history.
+- Always retain **View releases** and **Open original repository** links where available.
+
+A source archive is not an installable binary and must never be labelled simply "Install". A release asset must not be described as an installer unless the publisher's release metadata or a reviewed Cobit manifest declares its package type and supported platform. If GitHub has no published release, use a pinned default-branch commit for the source archive and visibly label it as source code.
+
+#### Licence and trust presentation
+
+Display the repository's detected licence and link to its licence file. If no licence is detected, show **No licence detected — reuse and redistribution permissions are not established by a licence in this repository**. A download link is not a grant of copyright permission. Cobit MUST NOT infer an open-source licence from public visibility.
+
+The listing is a discovery wrapper around an upstream project. It MUST show the canonical owner/repository link immediately below the description or download controls and include a clear note: **Software is provided by its upstream maintainers; Cobit is an independent discovery interface and is not the publisher.** GitHub stars, release assets, metadata and Cobit's own reviews/evidence must remain separate data fields and visual signals.
+
 ## 5. Listing actions
 
 Actions depend on listing type:
