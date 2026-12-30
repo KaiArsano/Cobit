@@ -169,6 +169,8 @@ Test novice discovery, listing schema attacks, publisher ownership, licence disp
 - [Data and Interface](../software-specification/06-data-and-interface-specification.md)
 - [GitHub Catalogue Adapter](github-catalog-adapter.md)
 - [Security](../software-specification/07-security-and-privacy-specification.md)
+- [Community platform](../community/community-platform-specification.md)
+- [News and updates](../news/news-and-updates-specification.md)
 - [Dafny assurance](../verification/dafny-assurance-plan.md)
 
 ## 13. Change history
