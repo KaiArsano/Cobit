@@ -17,6 +17,8 @@ Build Cobit Discover as a first-class marketplace and onboarding experience. It 
 
 The initial release is a catalogue and guided template creator. Managed execution/installation is deferred until a sandbox and artifact-provenance design passes security acceptance.
 
+For public GitHub projects, Discover will also provide automatic, read-only repository listings generated from GitHub's public API. Cobit will show the upstream owner/repository, source-derived name/description, GitHub stars and forks, detected licence, and available release metadata, with a direct link to the original repository. Where GitHub provides a release asset, the action links directly to that upstream asset. If no suitable asset exists, Cobit offers a clearly labelled source ZIP for a pinned tag/commit; it is not presented as an installer. Cobit will not mirror source repositories or release binaries in the MVP. Imported entries remain visibly attributed and unclaimed until the upstream owner verifies control.
+
 ## Consequences
 
 Cobit has a clear product identity beyond a re-skinned forge. It also introduces publisher governance, listing moderation, licence metadata, ranking transparency and artifact trust responsibilities.
