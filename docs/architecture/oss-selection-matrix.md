@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | COBIT-ARCH-OSS-001 |
-| Version | 0.1.0 |
+| Version | 0.1.1 |
 | Status | Proposed |
 | Owner | Architecture authority |
 | Updated | 2026-12-30 |
@@ -24,11 +24,11 @@ Selection is based on capabilities, active maintenance, licence, APIs, deploymen
 | Database | PostgreSQL | Compatible relational database only after tests | Cobit-owned catalogue schema and migrations |
 | Reverse proxy/TLS | Caddy | Nginx or Traefik | Deployment configuration and trusted proxy policy |
 | Search | PostgreSQL FTS initially | Meilisearch/OpenSearch after benchmarks | Search UX and indexing rules |
-| Static analysis | Semgrep | Other maintained SAST tool | Policy mapping and findings display |
+| Static analysis | Semgrep Community Edition (CE) for an OSS baseline | Other maintained SAST tools; evaluate paid Semgrep Code separately if needed | Policy mapping, rules and findings display |
 | Vulnerability scanning | Trivy and/or Grype | Other scanners with comparable coverage | Scan orchestration and evidence freshness |
 | SBOM | Syft | Another SPDX/CycloneDX generator | Store SBOM by immutable artifact digest |
 | Signing | Cosign/Sigstore | Organization-managed signing | Verify signatures and show provenance |
-| Secret scanning | Select after maintenance evaluation | Gitleaks / alternatives | Run in CI and manage findings |
+| Secret scanning | Select after maintenance evaluation | Trivy secret scanner, Gitleaks / alternatives | Run in CI and manage findings |
 | Formal verification | Dafny | None for selected proof obligations without ADR | Models, proof obligations and traceability |
 
 ## 3. Forgejo versus Gitea
@@ -50,17 +50,18 @@ Forgejo Actions is the first candidate for workflow execution. Its security docu
 ## 6. Security scanner selection
 
 Use multiple tools for distinct classes of evidence:
-- Semgrep: static code analysis.
-- Trivy and Grype: vulnerability and image/filesystem analysis.
+- Semgrep Community Edition (CE): an open-source static-analysis baseline with configurable rules. Its scope and language support must be tested against Cobit's needs.
+- Trivy: vulnerability, configuration, secret and image/filesystem scanning where supported.
+- Grype: vulnerability analysis of image/filesystem packages and SBOMs.
 - Syft: SBOM generation.
 - Cosign: artifact signing and verification.
 - A maintained secret scanner chosen after an explicit maintenance review.
 
-Gitleaks is still useful as a candidate, but its current project notice says it is feature-complete and will receive security fixes rather than new features. Therefore it must not be the only long-term secret-scanning dependency without a maintenance-risk review.
+Do not equate Semgrep CE with every capability advertised for the commercial Semgrep Code product. Some advanced cross-file and data-flow analysis is product-specific; verify licence and feature availability before making it a release gate. Gitleaks is still useful as a candidate, but its current project notice says it is feature-complete and will receive security fixes rather than new features. Therefore it must not be the only long-term secret-scanning dependency without a maintenance-risk review.
 
 ## 7. Licence policy
 
-Maintain a dependency inventory with SPDX identifiers, pinned versions, direct/transitive status, modifications, distribution mode, notices and obligations. Forgejo GPL-3.0-or-later obligations must be reviewed before Cobit distributes a modified Forgejo build. MIT and Apache-2.0 components still require licence notices and other applicable conditions. A legal review is required before commercial distribution or hosted-service terms are finalized.
+Maintain a dependency inventory with SPDX identifiers, pinned versions, direct/transitive status, modifications, distribution mode, notices and obligations. Forgejo GPL-3.0-or-later obligations must be reviewed before Cobit distributes a modified Forgejo build. MIT and Apache-2.0 components still require licence notices and other applicable conditions. Semgrep CE and any commercial Semgrep components must be evaluated separately. A legal review is required before commercial distribution or hosted-service terms are finalized.
 
 ## 8. Acceptance gates for every OSS component
 
@@ -85,3 +86,4 @@ Maintain a dependency inventory with SPDX identifiers, pinned versions, direct/t
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
 | 0.1.0 | 2026-12-30 | Project maintainer | Initial OSS selection matrix | Proposed |
+| 0.1.1 | 2026-12-30 | Project maintainer | Distinguish Semgrep CE from commercial Semgrep Code capabilities | Proposed |
