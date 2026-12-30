@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | COBIT-ARCH-OSS-001 |
-| Version | 0.1.1 |
+| Version | 0.2.0 |
 | Status | Proposed |
 | Owner | Architecture authority |
 | Updated | 2026-12-30 |
@@ -19,6 +19,7 @@ Selection is based on capabilities, active maintenance, licence, APIs, deploymen
 | Domain | Preferred candidate | Alternative / fallback | Cobit-owned work |
 |---|---|---|---|
 | Git forge | Forgejo | Gitea; evaluate GitLab CE only if requirements justify it | Portal, guided UX, marketplace and integration policy |
+| Community/chat | Matrix protocol with a Synapse/Element-compatible pilot candidate | Evaluate Zulip or another actively maintained self-hosted option if Matrix operational fit is poor | Cobit identity mapping, community discovery, permissions, moderation UX and integration adapter |
 | Coding agent | OpenCode SDK/runtime | Kilo Code client/runtime integration | Workspace policy, adapter, review UX and session permission boundary |
 | CI | Forgejo Actions first | Woodpecker CI or another external CI after evaluation | Safe runner provisioning, logs/status integration and policy |
 | Database | PostgreSQL | Compatible relational database only after tests | Cobit-owned catalogue schema and migrations |
@@ -63,7 +64,13 @@ Do not equate Semgrep CE with every capability advertised for the commercial Sem
 
 Maintain a dependency inventory with SPDX identifiers, pinned versions, direct/transitive status, modifications, distribution mode, notices and obligations. Forgejo GPL-3.0-or-later obligations must be reviewed before Cobit distributes a modified Forgejo build. MIT and Apache-2.0 components still require licence notices and other applicable conditions. Semgrep CE and any commercial Semgrep components must be evaluated separately. A legal review is required before commercial distribution or hosted-service terms are finalized.
 
-## 8. Acceptance gates for every OSS component
+## 8. Community/chat integration candidate
+
+Matrix is the preferred candidate for the first community integration spike, not yet a frozen production dependency. Its model provides Spaces that group Rooms, public/private join rules and room-level permissions, which map naturally to Cobit communities and channels. The project must validate the selected homeserver and client combination, moderation tooling, account/identity mapping, retention, operational load and user experience before adoption. Matrix federation creates additional data-sharing and moderation responsibilities; keep it disabled or allowlisted for the initial hosted pilot unless a reviewed decision explicitly enables it.
+
+Cobit must integrate through a replaceable adapter and must not fork or reimplement the Matrix protocol. The chat service remains authoritative for message history; Cobit remains authoritative for its platform community catalogue and its own membership/product policy. Voice/video is not an MVP dependency.
+
+## 9. Acceptance gates for every OSS component
 
 1. Feature fit and documented API check.
 2. Maintenance and security response check.
@@ -74,16 +81,18 @@ Maintain a dependency inventory with SPDX identifiers, pinned versions, direct/t
 7. Replacement and migration plan.
 8. Maintainer approval recorded in an ADR.
 
-## 9. Related documents
+## 10. Related documents
 
 - [Architecture specification](../software-specification/04-architecture-and-system-design-specification.md)
 - [Technical specification](../software-specification/05-technical-specification.md)
+- [Community platform specification](../community/community-platform-specification.md)
 - [Security tooling](../security/security-tooling.md)
 - [AI coding-agent integration](../ai/coding-agent-integration.md)
 
-## 10. Change history
+## 11. Change history
 
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
 | 0.1.0 | 2026-12-30 | Project maintainer | Initial OSS selection matrix | Proposed |
+| 0.2.0 | 2026-12-30 | Project maintainer | Add Matrix community integration candidate and evaluation gate | Proposed |
 | 0.1.1 | 2026-12-30 | Project maintainer | Distinguish Semgrep CE from commercial Semgrep Code capabilities | Proposed |
