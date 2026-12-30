@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | COBIT-PLAN-001 |
-| Version | 0.1.0 |
+| Version | 0.2.0 |
 | Status | Proposed |
 | Owner | Project maintainer |
 | Updated | 2026-12-30 |
@@ -21,20 +21,21 @@ The project is specification-first and OSS-integration-first. Each phase has a d
 | 02 | Cobit portal foundation | Portal shell, authentication integration, navigation, user/org context | AuthZ, usability and contract tests |
 | 03 | Core collaboration UX | Repository, pull request, issue, review and release experiences | End-to-end collaboration tests |
 | 04 | Cobit Discover MVP | Listing catalogue, search, categories, publisher submission and template creation | Novice usability and marketplace lifecycle tests |
-| 05 | CI and artifact integration | Forgejo Actions/runner integration, status and logs | Runner isolation and workflow tests |
-| 06 | Security evidence pipeline | SAST, secret/dependency scanning, SBOM and signature adapters | Evidence provenance and policy tests |
-| 07 | Identity and organization administration | Roles, tokens, OAuth apps, org controls, audit | Permission and tenant-isolation tests |
-| 08 | AI coding assistant | OpenCode adapter, isolated workspace, diff and PR workflow | Approval, sandbox and data-flow security tests |
-| 09 | Plugin and MCP ecosystem | Integration catalogue, capability manifests and revocation | Plugin isolation and consent tests |
-| 10 | Formal assurance | Dafny models for access, listing publication, approval and runner policy | Independent proof and model mapping review |
-| 11 | Operations and scaling | Deployment, backup/restore, metrics, alerting and upgrades | Recovery exercise and load profile |
-| 12 | Release qualification | Stable release candidate and public documentation | All Must requirements accepted |
+| 05 | Community integration | Community creation/discovery, membership, channels, roles, moderation and chat adapter pilot | Identity, membership-revocation, moderation and provider-isolation tests |
+| 06 | News and project feeds | Platform News, application/project News tabs, provenance, subscriptions and notifications | Scope, attribution, publication and feed-filtering tests |
+| 07 | CI and artifact integration | Forgejo Actions/runner integration, status and logs | Runner isolation and workflow tests |
+| 08 | Security evidence pipeline | SAST, secret/dependency scanning, SBOM and signature adapters | Evidence provenance and policy tests |
+| 09 | Identity and organization administration | Roles, tokens, OAuth apps, org controls, audit | Permission and tenant-isolation tests |
+| 10 | AI coding assistant | OpenCode adapter, isolated workspace, diff and PR workflow | Approval, sandbox and data-flow security tests |
+| 11 | Plugin and MCP ecosystem | Integration catalogue, capability manifests and revocation | Plugin isolation and consent tests |
+| 12 | Formal assurance | Dafny models for access, listing publication, community moderation, news publication, approval and runner policy | Independent proof and model mapping review |
+| 13 | Operations and release qualification | Deployment, backup/restore, metrics, alerting, upgrades and release qualification | Recovery exercise, load profile and all Must requirements accepted |
 
 ## 3. MVP boundary
 
-The MVP should focus on Forgejo integration; Cobit sign-in/onboarding and a clean portal shell; repository create/import and basic collaboration; Cobit Discover catalogue and starter-template creation; safe, explainable listing metadata and publisher workflow; basic CI status display; and minimum platform controls, backups and monitoring.
+The MVP should focus on Forgejo integration; Cobit sign-in/onboarding and a clean portal shell; repository create/import and basic collaboration; Cobit Discover catalogue and starter-template creation; safe, explainable listing metadata and publisher workflow; a first-class Community text-chat experience through a selected OSS adapter; platform News and application/project News pages; basic CI status display; and minimum platform controls, backups and monitoring.
 
-AI execution and managed marketplace app deployment should follow after the runner and isolation baseline is proven.
+AI execution and managed marketplace app deployment should follow after the runner and isolation baseline is proven. Voice/video community features remain later scope until the text-chat service, moderation and privacy model are reliable.
 
 ## 4. Pull-request policy
 
@@ -62,4 +63,5 @@ AI execution and managed marketplace app deployment should follow after the runn
 
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
+| 0.2.0 | 2026-12-30 | Project maintainer | Insert Community and News phases and revise execution sequence | Proposed |
 | 0.1.0 | 2026-12-30 | Project maintainer | Initial phased roadmap | Proposed |
