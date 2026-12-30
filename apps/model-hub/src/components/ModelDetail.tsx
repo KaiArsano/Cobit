@@ -161,7 +161,7 @@ export function ModelDetail({ owner, repo }: { owner: string; repo: string }) {
           <span className={gated ? "pill pill-warn" : "pill"}>{gated ? "Access gated on Hugging Face" : "Public repository"}</span>
           <span className="tag">{license ?? "No licence detected"}</span>
           {model.library_name && <span className="tag">{model.library_name}</span>}
-          {model.lastModified && <span className="tag"}>Updated {new Date(model.lastModified).toLocaleDateString()}</span>}
+          {model.lastModified && <span className="tag">Updated {new Date(model.lastModified).toLocaleDateString()}</span>}
         </div>
       </section>
 
