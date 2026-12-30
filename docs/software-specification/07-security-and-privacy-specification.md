@@ -62,7 +62,18 @@ Cobit MUST distinguish:
 
 None of these labels means "guaranteed safe". A publisher's own claims must not be presented as an independent Cobit verification.
 
-## 6. AI trust boundary
+## 6. GitHub-originated listing and download safety
+
+- Public repository metadata is untrusted external input. Render descriptions, README excerpts and release notes as sanitized text/Markdown; do not execute embedded HTML, scripts or remote code.
+- Only accept canonical GitHub repository URLs for automatic import. Normalize URLs and bind a listing to the immutable upstream repository ID.
+- Use GitHub API responses as the source of metadata and download targets. Do not follow arbitrary URLs found in README files or manifests from the Cobit server.
+- Release assets remain upstream downloads. Validate the link destination and redirect behavior, display filename/size/type and available digest/signature status, and never execute a downloaded file in the Cobit web/API process.
+- A GitHub release or archive download is not a security certification. Scan evidence must identify the exact source commit or artifact digest and must not be generalized to other versions.
+- No detected licence MUST be shown as an explicit warning; public visibility is not equivalent to permission to reuse or redistribute.
+- Respect GitHub API rate limits, conditional requests, cache validators and retry/backoff headers. Do not distribute or share API tokens to bypass limits.
+- Provide report/correction and upstream-owner claim paths for automatically generated listings; record takedown/withdrawal decisions and invalidate stale metadata.
+
+## 7. AI trust boundary
 
 Model output, prompts, repository files, issue text, PR comments, MCP results and external web pages are untrusted data. The model cannot grant itself permissions or mark a command approved. The execution broker independently checks the user, workspace, action, exact arguments, approval expiry and policy.
 
