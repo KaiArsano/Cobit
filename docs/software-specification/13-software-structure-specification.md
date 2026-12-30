@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | COBIT-SS-13 |
-| Version | 0.1.0 |
+| Version | 0.2.0 |
 | Status | Proposed |
 | Owner | Architecture and engineering |
 | Approver | Project maintainer |
@@ -26,6 +26,8 @@ Cobit/
 ├── modules/
 │   ├── forge-adapter/
 │   ├── discover-catalogue/
+│   ├── community-adapter/
+│   ├── news-feed/
 │   ├── ai-adapter/
 │   ├── security-evidence/
 │   ├── identity-policy/
@@ -37,6 +39,8 @@ Cobit/
 ├── dafny/
 │   ├── access-control/
 │   ├── marketplace/
+│   ├── community-policy/
+│   ├── news-publication/
 │   └── agent-approval/
 ├── tests/
 │   ├── contract/
@@ -57,6 +61,9 @@ This structure is a proposal; module boundaries must follow accepted architectur
 - BFF may depend on adapters, policy and contracts.
 - Forge adapter is the only Cobit module that owns direct Forgejo integration logic.
 - Discover catalogue owns listing-specific data, not repository objects.
+- Community adapter owns chat-provider integration, identity mapping and provider-specific API calls; it does not own Cobit's news publication workflow.
+- News-feed module owns platform/application post metadata and subscription logic; it does not become a second store for full chat histories.
+- Rust services are isolated under a clearly named workspace/module boundary and are introduced only with an approved need; TypeScript remains the portal/BFF language.
 - AI adapter cannot call privileged platform operations without policy approval.
 - Scanner adapters return evidence; they do not decide user authorization.
 - Dafny models do not import runtime application code; traceability is explicit.
@@ -81,4 +88,5 @@ CI checks formatting, types, linting, dependency direction, secret leakage, lice
 
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
+| 0.2.0 | 2026-12-30 | Project maintainer | Add community/news modules and language ownership boundaries | Proposed |
 | 0.1.0 | 2026-12-30 | Project maintainer | Initial software structure | Proposed |
