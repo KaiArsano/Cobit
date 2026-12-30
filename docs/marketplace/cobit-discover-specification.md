@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | COBIT-DISCOVER-001 |
-| Version | 0.1.0 |
+| Version | 0.2.0 |
 | Status | Proposed; core differentiator |
 | Owner | Product and marketplace |
 | Approver | Project maintainer |
@@ -146,7 +146,7 @@ Ratings and reviews require spam controls and moderation. Ranking must not punis
 
 ## 10. MVP versus later versions
 
-MVP: catalogue browsing, goal-based categories, listing details, curated collections, publisher submissions, manifest validation and repository-template creation.
+MVP: catalogue browsing, goal-based categories, on-demand automatic import of public GitHub repositories, source attribution, GitHub release/source download links, listing details, curated collections, optional publisher claims, manifest validation and repository-template creation.
 
 Later: disposable previews, signed artifact distribution, integrations marketplace, app deployment, advanced trust scoring and community ratings. These depend on runner isolation, moderation staffing and artifact verification.
 
@@ -159,6 +159,7 @@ Test novice discovery, listing schema attacks, publisher ownership, licence disp
 - [Product](../software-specification/01-general-product-specification.md)
 - [Requirements](../software-specification/02-functional-and-non-functional-requirements.md)
 - [Data and Interface](../software-specification/06-data-and-interface-specification.md)
+- [GitHub Catalogue Adapter](github-catalog-adapter.md)
 - [Security](../software-specification/07-security-and-privacy-specification.md)
 - [Dafny assurance](../verification/dafny-assurance-plan.md)
 
@@ -166,4 +167,5 @@ Test novice discovery, listing schema attacks, publisher ownership, licence disp
 
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
+| 0.2.0 | 2026-12-30 | Project maintainer | Add automatic GitHub-backed listings and upstream download attribution | Proposed |
 | 0.1.0 | 2026-12-30 | Project maintainer | Initial Cobit Discover specification | Proposed |
