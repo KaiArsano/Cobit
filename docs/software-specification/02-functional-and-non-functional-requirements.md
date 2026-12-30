@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | COBIT-SS-02 |
-| Version | 0.1.0 |
+| Version | 0.2.0 |
 | Status | Proposed |
 | Owner | Product and engineering |
 | Approver | Project maintainer |
@@ -58,6 +58,24 @@ Define user-visible behaviour and quality constraints. Forgejo-native features a
 - COBIT-FR-043: AI features MUST be optional and must not block core Git workflows.
 - COBIT-FR-044: Model provider, data transmission and configured tool access MUST be visible to the user.
 
+### 2.6 Communities
+
+- COBIT-FR-050: Users MUST be able to create public, private or invite-only communities subject to platform eligibility and abuse controls.
+- COBIT-FR-051: Users MUST be able to discover and join public communities without joining a repository or organization.
+- COBIT-FR-052: Communities MUST support channels, scoped roles and text communication, including threaded replies, mentions and notifications.
+- COBIT-FR-053: Users MUST be able to report content or community behavior, and authorized moderators MUST be able to review reports and take auditable actions.
+- COBIT-FR-054: Community membership and roles MUST NOT grant repository or organization permissions.
+- COBIT-FR-055: An application/project page MUST link an official community only after the association has been verified.
+
+### 2.7 News and project updates
+
+- COBIT-FR-060: Cobit MUST provide a platform-wide News feed for Cobit announcements and explicitly selected platform updates.
+- COBIT-FR-061: Every application/project page MUST provide a dedicated News section with a stable project-specific URL.
+- COBIT-FR-062: News items MUST distinguish Cobit announcements, verified maintainer updates, release-derived updates, community contributions and external publications.
+- COBIT-FR-063: A post shown in both platform and application feeds MUST retain one canonical identity and publication history.
+- COBIT-FR-064: Users MUST be able to follow applications/projects and manage News notification preferences.
+- COBIT-FR-065: Private project News MUST remain private across feeds, search, caches and notifications.
+
 ## 3. Non-functional requirements
 
 - COBIT-NFR-001 Availability: component failures must be isolated; repository browsing must not depend on AI availability.
@@ -72,6 +90,9 @@ Define user-visible behaviour and quality constraints. Forgejo-native features a
 - COBIT-NFR-010 Observability: platform operators must have service health, metrics, structured logs and alerting.
 - COBIT-NFR-011 Privacy: user repository contents, private issues, tokens and AI context must not leak across tenants.
 - COBIT-NFR-012 Recoverability: backups and restore procedures must be tested, not merely configured.
+- COBIT-NFR-013 Community safety: user-generated content workflows must include rate limits, reporting, moderation and auditable scoped permissions.
+- COBIT-NFR-014 Content provenance: News items must preserve canonical source, author, scope, publication time and edit/withdrawal history.
+- COBIT-NFR-015 Feed confidentiality: private project/community content must not leak through indexing, caching, notification or global-feed paths.
 
 ## 4. Priority
 
@@ -83,7 +104,7 @@ Each requirement must map to one or more unit, integration, end-to-end, security
 
 ## 6. Dependencies and related documents
 
-See [Architecture](04-architecture-and-system-design-specification.md), [Security](07-security-and-privacy-specification.md), [Testing](08-testing-and-verification-specification.md) and [Cobit Discover](../marketplace/cobit-discover-specification.md).
+See [Architecture](04-architecture-and-system-design-specification.md), [Security](07-security-and-privacy-specification.md), [Testing](08-testing-and-verification-specification.md), [Cobit Discover](../marketplace/cobit-discover-specification.md), [Community Platform](../community/community-platform-specification.md) and [News and Updates](../news/news-and-updates-specification.md).
 
 ## 7. Open questions
 
@@ -95,4 +116,5 @@ See [Architecture](04-architecture-and-system-design-specification.md), [Securit
 
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
+| 0.2.0 | 2026-12-30 | Project maintainer | Add Community and platform/application News requirements | Proposed |
 | 0.1.0 | 2026-12-30 | Project maintainer | Initial requirements baseline | Proposed |
