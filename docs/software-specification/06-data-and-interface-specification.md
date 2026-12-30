@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | COBIT-SS-06 |
-| Version | 0.2.0 |
+| Version | 0.3.0 |
 | Status | Proposed |
 | Owner | Backend and data engineering |
 | Approver | Project maintainer |
@@ -117,6 +117,7 @@ See [Architecture](04-architecture-and-system-design-specification.md), [Securit
 
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
+| 0.3.0 | 2026-12-30 | Project maintainer | Add community, membership, channel and News feed data contracts | Proposed |
 | 0.2.0 | 2026-12-30 | Project maintainer | Add GitHub repository, release asset and source archive data contracts | Proposed |
 | 0.2.0 | 2026-12-30 | Project maintainer | Add community and News data contracts | Proposed |
 | 0.1.0 | 2026-12-30 | Project maintainer | Initial data and interface specification | Proposed |
