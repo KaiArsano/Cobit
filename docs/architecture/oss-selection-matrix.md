@@ -93,6 +93,6 @@ Cobit must integrate through a replaceable adapter and must not fork or reimplem
 
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
-| 0.1.0 | 2026-12-30 | Project maintainer | Initial OSS selection matrix | Proposed |
 | 0.2.0 | 2026-12-30 | Project maintainer | Add Matrix community integration candidate and evaluation gate | Proposed |
 | 0.1.1 | 2026-12-30 | Project maintainer | Distinguish Semgrep CE from commercial Semgrep Code capabilities | Proposed |
+| 0.1.0 | 2026-12-30 | Project maintainer | Initial OSS selection matrix | Proposed |
