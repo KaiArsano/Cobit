@@ -6,7 +6,7 @@
 | Version | 0.2.0 |
 | Status | Proposed |
 | Owner | Formal methods and component owners |
-| Scope | Selected Cobit-owned authorization, workflow and marketplace policies |
+| Scope | Selected Cobit-owned authorization, workflow, marketplace, community and News policies |
 
 ## 1. Purpose
 
