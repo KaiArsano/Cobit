@@ -20,6 +20,8 @@ Define data authority, shared interfaces and lifecycle rules so Cobit integrates
 - CI provider is authoritative for workflow runs, logs and runner/job state.
 - AI agent runtime owns transient session execution; Cobit stores only explicitly retained session references and user-approved metadata.
 - External scanners are authoritative for their individual scan outputs; Cobit stores provenance, result summaries, timestamps and artifact references.
+- The selected community/chat service is authoritative for message events, room membership state and chat history; Cobit stores stable integration references and its own user-facing community metadata.
+- Cobit PostgreSQL is authoritative for platform and application News posts, publication scope, provenance, editorial state and feed subscriptions.
 
 ## 3. Core Cobit entities
 
@@ -34,6 +36,12 @@ Define data authority, shared interfaces and lifecycle rules so Cobit integrates
 | OnboardingProgress | user ID, selected path, completed steps, timestamps |
 | IntegrationConnection | provider, tenant/user, scopes, secret reference, connection state |
 | AuditEvent | actor, action, subject, tenant, result, timestamp, correlation ID |
+| Community | community ID, owner, slug, visibility, chat-space reference, moderation state |
+| CommunityMembership | community ID, Cobit user ID, role, status, joined/revoked timestamps |
+| CommunityChannel | channel ID, community ID, chat-room reference, category, visibility |
+| NewsPost | post ID, scope type, scope ID, author/publisher, type, canonical URL, publication status |
+| NewsSource | source ID, source type, canonical URI, publisher identity, retrieval/publication timestamps |
+| NewsSubscription | user ID, scope type, scope ID, notification preferences |
 
 ## 4. Marketplace manifest
 
@@ -80,12 +88,14 @@ Repository descriptions, README excerpts and release notes remain attributed ups
 - Webhooks: authenticated, replay-resistant, idempotent event ingestion.
 - AI Adapter: narrow session, diff and tool-control interface; no arbitrary admin endpoint.
 - Scanner adapters: typed request/result contracts, versioned independently.
+- Community adapter: maps Cobit users, communities, memberships and channel IDs to the selected chat service; keeps provider-native identifiers in integration records.
+- News API: supports platform and application/project scopes, chronological ordering, filtering, canonical post identity, publication status and follow/subscription actions.
 - Marketplace: versioned manifest schema and publication lifecycle API.
 - External integrations: OAuth scopes documented and minimized; secrets stored outside ordinary catalogue records.
 
 ## 7. Data lifecycle and privacy
 
-Private repositories, issues, pull requests and AI context must be tenant-scoped. Marketplace listings are public only when intentionally published. Removing a listing disables new usage links and marks prior versions as withdrawn; retention of audit and legal records follows a documented policy. Users must be able to revoke integrations and delete retained AI context according to stated policy.
+Private repositories, issues, pull requests, community spaces and AI context must be access-controlled and scope-aware. Marketplace listings are public only when intentionally published. Removing a listing disables new usage links and marks prior versions as withdrawn; retention of audit and legal records follows a documented policy. Community message retention and deletion follow the selected chat service's policy and Cobit's published privacy commitments. News posts preserve author, source and edit history; removal/withdrawal must not silently erase legally required audit records. Users must be able to revoke integrations and delete retained AI context according to stated policy.
 
 ## 8. Verification and acceptance
 
@@ -99,6 +109,8 @@ See [Architecture](04-architecture-and-system-design-specification.md), [Securit
 
 - Final manifest schema format and versioning policy.
 - Object storage and artifact retention.
+- Community message retention, export and deletion obligations across the chat-service boundary.
+- Whether externally curated News items are stored as link metadata only or include short, attributed summaries.
 - Data residency and backup retention options for self-hosted deployments.
 
 ## 11. Change history
@@ -106,4 +118,5 @@ See [Architecture](04-architecture-and-system-design-specification.md), [Securit
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
 | 0.2.0 | 2026-12-30 | Project maintainer | Add GitHub repository, release asset and source archive data contracts | Proposed |
+| 0.2.0 | 2026-12-30 | Project maintainer | Add community and News data contracts | Proposed |
 | 0.1.0 | 2026-12-30 | Project maintainer | Initial data and interface specification | Proposed |
