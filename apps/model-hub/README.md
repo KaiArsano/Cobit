@@ -4,7 +4,7 @@ A TypeScript/Next.js feature module that discovers public models through the Hug
 
 ## Requirements
 
-- Node.js 20.9 or newer
+- Node.js 22.6 or newer
 - npm
 
 ## Run locally
@@ -32,7 +32,7 @@ Open http://localhost:3000.
 - Public metadata is fetched server-side from the fixed https://huggingface.co origin. No arbitrary upstream URL is accepted from the browser.
 - Model identifiers, file paths and full commit revisions are validated before file listing or redirect.
 - Downloads redirect directly to the upstream Hub. No model binary is executed, loaded, unpacked or stored by Cobit.
-- Gated models require the user's own authorization with Hugging Face. Cobit does not request, collect or persist Hub tokens in this vertical slice.
+- Gated models require the user's own authorization with Hugging Face. Use the official Hugging Face CLI or browser session on your own device when needed; Cobit does not request, collect or persist Hub tokens in this vertical slice.
 - Missing licence information is shown as missing; public visibility is not treated as permission to reuse the model.
 - Safetensors reduces pickle-deserialization risk, but is not a general safety certification. Users should still review the publisher, model card, revision and upstream security information.
 
