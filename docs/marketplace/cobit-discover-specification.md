@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | COBIT-DISCOVER-001 |
-| Version | 0.2.0 |
+| Version | 0.3.0 |
 | Status | Proposed; core differentiator |
 | Owner | Product and marketplace |
 | Approver | Project maintainer |
@@ -93,6 +93,14 @@ Display the repository's detected licence and link to its licence file. If no li
 
 The listing is a discovery wrapper around an upstream project. It MUST show the canonical owner/repository link immediately below the description or download controls and include a clear note: **Software is provided by its upstream maintainers; Cobit is an independent discovery interface and is not the publisher.** GitHub stars, release assets, metadata and Cobit's own reviews/evidence must remain separate data fields and visual signals.
 
+## 4.2 Application/project page experience
+
+A Discover listing represents a software project or application, and its detail view is the canonical application/project page. The page MUST provide a dedicated **News** section for updates about that specific application/project. The proposed primary areas are Overview, Releases, Repository, News, Community, Security and Contributors.
+
+The News section MUST show project-scoped updates and distinguish verified maintainer announcements, source-derived release updates, security advisories, community contributions and attributed external items. It must have a stable project-specific URL and a follow/notification control. It is not merely a link to platform News. Platform News may feature a project post only when its distribution scope explicitly permits it; both views refer to the same canonical post.
+
+When configured, the page may also display a **Community** section linking to a verified official project community. A community message is not automatically a News post, and a community link is not official until verified under the community specification.
+
 ## 5. Listing actions
 
 Actions depend on listing type:
@@ -167,5 +175,6 @@ Test novice discovery, listing schema attacks, publisher ownership, licence disp
 
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
+| 0.3.0 | 2026-12-30 | Project maintainer | Specify application page News and verified community integration | Proposed |
 | 0.2.0 | 2026-12-30 | Project maintainer | Add automatic GitHub-backed listings and upstream download attribution | Proposed |
 | 0.1.0 | 2026-12-30 | Project maintainer | Initial Cobit Discover specification | Proposed |
