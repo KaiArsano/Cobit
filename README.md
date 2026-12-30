@@ -12,6 +12,7 @@ Cobit combines the collaborative capabilities of a modern Git forge with an appr
 - **Communities:** create or join topic-, learning-, organization- or application-focused spaces with channels, scoped roles and moderation.
 - **News:** follow platform announcements and read a dedicated News section on every application/project page.
 - **Project pages:** bring Overview, Releases, Repository, News, Community, Security and Contributors together.
+- **Cobit AI Model Hub:** discover Hugging Face models, inspect their metadata and file formats, and download immutable revisions to your own environment.
 - AI-assisted coding through an adapter to an open-source agent such as OpenCode, with Kilo Code evaluated as an additional integration.
 - Extensible integrations through documented APIs, webhooks, OAuth and MCP.
 - Security scanning and software-supply-chain evidence integrated from established tools.
@@ -31,6 +32,8 @@ This is a specification-first project. A proposed integration is not considered 
 - [Community platform specification](docs/community/community-platform-specification.md)
 - [News and updates specification](docs/news/news-and-updates-specification.md)
 - [Language and proof-tool baseline](docs/architecture/language-and-proof-baseline.md)
+- [AI Model Hub specification](docs/ai/model-hub-specification.md)
+- [AI Model Hub application](apps/model-hub/README.md)
 - [AI coding-agent integration](docs/ai/coding-agent-integration.md)
 - [Security toolchain](docs/security/security-tooling.md)
 - [Dafny assurance plan](docs/verification/dafny-assurance-plan.md)
@@ -39,9 +42,9 @@ This is a specification-first project. A proposed integration is not considered 
 
 ## Status
 
-**Specification baseline: Proposed. Implementation: not started.**
+**Platform baseline: Proposed. AI Model Hub: first runnable vertical slice available under apps/model-hub.**
 
-The specifications describe intended behaviour, recommended OSS dependencies and verification gates. They do not claim that Cobit currently operates as a Git hosting service or marketplace.
+The Model Hub is a standalone feature application, not yet integrated into a running Cobit portal. The rest of the forge, community, News and marketplace platform remains specification-stage; no production deployment is claimed.
 
 ## Development policy
 
