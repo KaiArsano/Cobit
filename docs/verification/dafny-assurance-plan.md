@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | COBIT-FORMAL-001 |
-| Version | 0.1.0 |
+| Version | 0.2.0 |
 | Status | Proposed |
 | Owner | Formal methods and component owners |
 | Scope | Selected Cobit-owned authorization, workflow and marketplace policies |
@@ -29,6 +29,12 @@ Model event identity, replay, duplicate delivery and applied state. Prove idempo
 ### E. Runner capability policy
 Model job class, trust tier, worker identity, available secrets and resource scopes. Prove an untrusted job cannot receive production-secret capabilities in the abstract policy model.
 
+### F. Community authorization and moderation
+Model community ownership, scoped roles, membership, channel visibility, moderation authority and removal/revocation. Prove that community roles cannot grant repository or organization privileges, that a moderator cannot act outside the assigned community scope, and that a removed member cannot pass a subsequent authorization check under the model.
+
+### G. News publication and feed scope
+Model platform and application/project scopes, publisher authority, publication state, visibility and feed distribution. Prove that only authorized publishers can create official posts, that an unclaimed imported project cannot issue a verified-maintainer announcement, and that private project News cannot be disclosed through a platform-wide feed under the modeled access rules.
+
 ## 3. Proof obligations and evidence
 
 Each model must state stable requirement ID; state variables and transition functions; preconditions, postconditions and invariants; explicit environmental assumptions; adversarial/invalid transitions; Dafny version and verification command; and mapping to executable implementation and integration tests.
@@ -43,6 +49,8 @@ A Dafny proof proves the modeled property under the modeled assumptions. It does
 dafny/
 ├── access-control/
 ├── marketplace/
+├── community-policy/
+├── news-publication/
 ├── agent-approval/
 ├── webhook-idempotency/
 └── runner-policy/
@@ -54,7 +62,7 @@ Pin the Dafny toolchain and run verification on every relevant change. Proof fai
 
 ## 7. Acceptance
 
-A proof is accepted only after successful verification, independent inspection of the model and assumptions, link to requirement IDs, and a documented implementation correspondence plus runtime tests.
+A proof is accepted only after successful verification, independent inspection of the model and assumptions, link to requirement IDs, and a documented implementation correspondence plus runtime tests. Community and News proofs must additionally be checked against the provider adapter's real role synchronization, private-feed filtering, cache behavior and notification delivery paths.
 
 ## 8. References
 
@@ -65,4 +73,5 @@ A proof is accepted only after successful verification, independent inspection o
 
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
+| 0.2.0 | 2026-12-30 | Project maintainer | Add community authorization and News publication proof targets | Proposed |
 | 0.1.0 | 2026-12-30 | Project maintainer | Initial Dafny assurance plan | Proposed |
