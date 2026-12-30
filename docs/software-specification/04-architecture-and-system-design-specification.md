@@ -62,7 +62,7 @@ Architecture review must include component, data-flow and trust-boundary diagram
 
 ## 8. Dependencies and related documents
 
-See [Technical](05-technical-specification.md), [Data and Interface](06-data-and-interface-specification.md), [Security](07-security-and-privacy-specification.md), [OSS selection matrix](../architecture/oss-selection-matrix.md), [AI integration](../ai/coding-agent-integration.md) and [Marketplace](../marketplace/cobit-discover-specification.md).
+See [Technical](05-technical-specification.md), [Data and Interface](06-data-and-interface-specification.md), [Security](07-security-and-privacy-specification.md), [OSS selection matrix](../architecture/oss-selection-matrix.md), [Language and proof-tool baseline](../architecture/language-and-proof-baseline.md), [Community Platform](../community/community-platform-specification.md), [News and Updates](../news/news-and-updates-specification.md), [AI integration](../ai/coding-agent-integration.md) and [Marketplace](../marketplace/cobit-discover-specification.md).
 
 ## 9. Open questions
 
