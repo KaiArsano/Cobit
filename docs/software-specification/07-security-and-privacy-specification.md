@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | COBIT-SS-07 |
-| Version | 0.2.0 |
+| Version | 0.3.0 |
 | Status | Proposed; mandatory baseline |
 | Owner | Security authority / project maintainer |
 | Approver | Project maintainer |
@@ -34,6 +34,10 @@ Avast or another desktop antivirus may protect an endpoint device. It does not s
 - COBIT-SEC-011: Backups MUST be encrypted, access-controlled and restore-tested.
 - COBIT-SEC-012: Audit records MUST be tamper-evident to the extent practical and must not log secrets or private source contents unnecessarily.
 - COBIT-SEC-013: Untrusted webhooks and uploaded manifests MUST be validated, size-limited and replay-resistant.
+- COBIT-SEC-014: Community creation, membership changes, channel access and moderation actions MUST be authorization-checked server-side and recorded in an auditable form.
+- COBIT-SEC-015: Community content MUST support reporting, moderation, blocking or equivalent protective controls, rate limits and abuse handling; moderator powers MUST be scoped to the relevant community.
+- COBIT-SEC-016: Platform News and Application News MUST preserve source, author, scope and publication provenance. Imported or community-authored content MUST NOT be represented as an official maintainer announcement without verification.
+- COBIT-SEC-017: Chat-provider credentials and administrative APIs MUST remain server-side; user-facing clients receive only the minimum capabilities required for their session.
 
 ## 4. Security tool integration
 
@@ -73,28 +77,39 @@ None of these labels means "guaranteed safe". A publisher's own claims must not 
 - Respect GitHub API rate limits, conditional requests, cache validators and retry/backoff headers. Do not distribute or share API tokens to bypass limits.
 - Provide report/correction and upstream-owner claim paths for automatically generated listings; record takedown/withdrawal decisions and invalidate stale metadata.
 
-## 7. AI trust boundary
+## 7. Community and News security
+
+Community messages, uploaded media, links, previews and user profiles are untrusted content. Apply content-type and size limits, safe Markdown/HTML rendering, malware scanning where uploads are supported, anti-spam/rate controls, user reporting, moderator action logs and an appeal/correction process. Do not expose private community membership or message metadata to public application pages.
+
+Cobit must enforce authorization at its own API boundary even when the chat provider also has room-level permissions. A removed member's access must be revoked promptly across the Cobit-to-chat mapping. Do not assume a provider-side role change automatically updates Cobit's organization or application permissions.
+
+Matrix federation, if selected, introduces cross-server data replication and moderation dependencies. Federation must remain disabled or explicitly allowlisted for the first hosted pilot unless data residency, moderation responsibilities, abuse response, retention, identity and support implications have been reviewed and approved. Federation is not a substitute for Cobit's own community governance.
+
+News items must be labelled by type and origin: Cobit announcement, verified application-maintainer announcement, release-derived update, community contribution or external publication. External articles should be linked and summarized with attribution rather than copied in full. A project's News feed must not imply that every linked item is endorsed by the maintainer.
+
+## 8. AI trust boundary
 
 Model output, prompts, repository files, issue text, PR comments, MCP results and external web pages are untrusted data. The model cannot grant itself permissions or mark a command approved. The execution broker independently checks the user, workspace, action, exact arguments, approval expiry and policy.
 
-## 8. Verification and acceptance
+## 9. Verification and acceptance
 
 Security acceptance requires threat modeling, dependency inventory, secret handling review, tenant-isolation tests, runner escape tests, permission-denial tests, marketplace abuse tests, AI approval bypass tests, vulnerability response process, backup restore evidence and log-redaction checks.
 
-## 9. Related documents
+## 10. Related documents
 
-See [Architecture](04-architecture-and-system-design-specification.md), [Security tooling](../security/security-tooling.md), [AI integration](../ai/coding-agent-integration.md), [Deployment](09-deployment-and-operations-specification.md) and [Dafny assurance](../verification/dafny-assurance-plan.md).
+See [Architecture](04-architecture-and-system-design-specification.md), [Security tooling](../security/security-tooling.md), [AI integration](../ai/coding-agent-integration.md), [Community Platform](../community/community-platform-specification.md), [News and Updates](../news/news-and-updates-specification.md), [Deployment](09-deployment-and-operations-specification.md) and [Dafny assurance](../verification/dafny-assurance-plan.md).
 
-## 10. Open questions
+## 11. Open questions
 
 - Which identity/MFA baseline is required for the first hosted pilot?
 - What runner isolation is achievable within initial hosting budgets?
 - Which security scanner versions and policies become release gates?
 - What audit retention and deletion policy applies to hosted and self-hosted instances?
 
-## 11. Change history
+## 12. Change history
 
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
+| 0.3.0 | 2026-12-30 | Project maintainer | Add community moderation and News provenance requirements | Proposed |
 | 0.2.0 | 2026-12-30 | Project maintainer | Add GitHub import, upstream download and API safety controls | Proposed |
 | 0.1.0 | 2026-12-30 | Project maintainer | Initial mandatory security baseline | Proposed |
