@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | COBIT-SS-06 |
-| Version | 0.1.0 |
+| Version | 0.2.0 |
 | Status | Proposed |
 | Owner | Backend and data engineering |
 | Approver | Project maintainer |
@@ -83,26 +83,27 @@ Repository descriptions, README excerpts and release notes remain attributed ups
 - Marketplace: versioned manifest schema and publication lifecycle API.
 - External integrations: OAuth scopes documented and minimized; secrets stored outside ordinary catalogue records.
 
-## 6. Data lifecycle and privacy
+## 7. Data lifecycle and privacy
 
 Private repositories, issues, pull requests and AI context must be tenant-scoped. Marketplace listings are public only when intentionally published. Removing a listing disables new usage links and marks prior versions as withdrawn; retention of audit and legal records follows a documented policy. Users must be able to revoke integrations and delete retained AI context according to stated policy.
 
-## 7. Verification and acceptance
+## 8. Verification and acceptance
 
 Test schema validation, authorization, tenant isolation, webhook signature verification, replay handling, duplicate event handling, stale evidence, listing withdrawal, data export and deletion.
 
-## 8. Related documents
+## 9. Related documents
 
-See [Architecture](04-architecture-and-system-design-specification.md), [Security](07-security-and-privacy-specification.md), [Cobit Discover](../marketplace/cobit-discover-specification.md) and [AI integration](../ai/coding-agent-integration.md).
+See [Architecture](04-architecture-and-system-design-specification.md), [Security](07-security-and-privacy-specification.md), [Cobit Discover](../marketplace/cobit-discover-specification.md), [GitHub Catalogue Adapter](../marketplace/github-catalog-adapter.md) and [AI integration](../ai/coding-agent-integration.md).
 
-## 9. Open questions
+## 10. Open questions
 
 - Final manifest schema format and versioning policy.
 - Object storage and artifact retention.
 - Data residency and backup retention options for self-hosted deployments.
 
-## 10. Change history
+## 11. Change history
 
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
+| 0.2.0 | 2026-12-30 | Project maintainer | Add GitHub repository, release asset and source archive data contracts | Proposed |
 | 0.1.0 | 2026-12-30 | Project maintainer | Initial data and interface specification | Proposed |
