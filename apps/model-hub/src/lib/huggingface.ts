@@ -69,7 +69,7 @@ export function isValidRevision(value: string): boolean {
 }
 
 export function isSafeRepoPath(value: string): boolean {
-  if (!value || value.length > 512 || value.startsWith("/") || value.includes("\\")) {
+  if (!value || value.length > 512 || value.startsWith("/") || value.includes("\\") || value.includes("%")) {
     return false;
   }
   if (/[\u0000-\u001f\u007f]/.test(value)) return false;
