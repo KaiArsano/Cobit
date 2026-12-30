@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | COBIT-FORMAL-001 |
-| Version | 0.2.0 |
+| Version | 0.3.0 |
 | Status | Proposed |
 | Owner | Formal methods and component owners |
 | Scope | Selected Cobit-owned authorization, workflow, marketplace, community and News policies |
@@ -34,6 +34,9 @@ Model community ownership, scoped roles, membership, channel visibility, moderat
 
 ### G. News publication and feed scope
 Model platform and application/project scopes, publisher authority, publication state, visibility and feed distribution. Prove that only authorized publishers can create official posts, that an unclaimed imported project cannot issue a verified-maintainer announcement, and that private project News cannot be disclosed through a platform-wide feed under the modeled access rules.
+
+### H. Model download policy
+Model a model-file request as a tuple of provider, model identifier, immutable revision, relative path and download action. Prove that invalid identifiers, mutable branch names and traversal paths are rejected, and that an accepted request cannot widen its provider origin or revision. The implementation must still test actual URL construction, redirects and provider responses.
 
 ## 3. Proof obligations and evidence
 
@@ -70,16 +73,16 @@ A proof is accepted only after successful verification, independent inspection o
 - [Security and privacy](../software-specification/07-security-and-privacy-specification.md)
 - [Community platform](../community/community-platform-specification.md)
 - [News and updates](../news/news-and-updates-specification.md)
-- [Language and proof-tool baseline](../architecture/language-and-proof-baseline.md)
+- [Language and proof-tool baseline](../architecture/language-and-proof-baseline.md)\n- [AI Model Hub](../ai/model-hub-specification.md)
 
 ## 9. References
 
 - https://dafny.org/dafny/
 - https://dafny.org/dafny/DafnyRef/DafnyRef
 
-## 9. Change history
+## 10. Change history
 
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
-| 0.2.0 | 2026-12-30 | Project maintainer | Add community authorization and News publication proof targets | Proposed |
+| 0.3.0 | 2026-12-30 | Project maintainer | Add immutable model-download policy proof target | Proposed |\n| 0.2.0 | 2026-12-30 | Project maintainer | Add community authorization and News publication proof targets | Proposed |
 | 0.1.0 | 2026-12-30 | Project maintainer | Initial Dafny assurance plan | Proposed |
