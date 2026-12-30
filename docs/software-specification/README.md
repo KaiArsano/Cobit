@@ -24,7 +24,7 @@ All specifications in this baseline are proposals until reviewed and explicitly 
 | 03 | [UI/UX and Design](03-ui-ux-and-design-specification.md) | How do beginners and experienced developers use it? |
 | 04 | [Architecture and System Design](04-architecture-and-system-design-specification.md) | Which components exist and how do they interact? |
 | 05 | [Technical](05-technical-specification.md) | Which OSS projects, languages and tools are selected? |
-| 06 | [Data and Interface](06-data-and-interface-specification.md) | How are repositories, marketplace listings and events represented? |
+| 06 | [Data and Interface](06-data-and-interface-specification.md) | How are repositories, listings, communities, News and events represented? |
 | 07 | [Security and Privacy](07-security-and-privacy-specification.md) | What security controls and privacy boundaries are mandatory? |
 | 08 | [Testing and Verification](08-testing-and-verification-specification.md) | How is correctness established? |
 | 09 | [Deployment and Operations](09-deployment-and-operations-specification.md) | How is Cobit built, deployed, updated and recovered? |
