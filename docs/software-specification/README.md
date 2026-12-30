@@ -40,6 +40,8 @@ All specifications in this baseline are proposals until reviewed and explicitly 
 - [Community platform](../community/community-platform-specification.md)
 - [News and updates](../news/news-and-updates-specification.md)
 - [Language and proof-tool baseline](../architecture/language-and-proof-baseline.md)
+- [AI Model Hub](../ai/model-hub-specification.md)
+- [AI Model Hub application](../../apps/model-hub/README.md)
 - [AI coding-agent integration](../ai/coding-agent-integration.md)
 - [Security toolchain](../security/security-tooling.md)
 - [Dafny assurance plan](../verification/dafny-assurance-plan.md)
