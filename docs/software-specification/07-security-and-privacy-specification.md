@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | COBIT-SS-07 |
-| Version | 0.1.0 |
+| Version | 0.2.0 |
 | Status | Proposed; mandatory baseline |
 | Owner | Security authority / project maintainer |
 | Approver | Project maintainer |
@@ -77,23 +77,24 @@ None of these labels means "guaranteed safe". A publisher's own claims must not 
 
 Model output, prompts, repository files, issue text, PR comments, MCP results and external web pages are untrusted data. The model cannot grant itself permissions or mark a command approved. The execution broker independently checks the user, workspace, action, exact arguments, approval expiry and policy.
 
-## 7. Verification and acceptance
+## 8. Verification and acceptance
 
 Security acceptance requires threat modeling, dependency inventory, secret handling review, tenant-isolation tests, runner escape tests, permission-denial tests, marketplace abuse tests, AI approval bypass tests, vulnerability response process, backup restore evidence and log-redaction checks.
 
-## 8. Related documents
+## 9. Related documents
 
 See [Architecture](04-architecture-and-system-design-specification.md), [Security tooling](../security/security-tooling.md), [AI integration](../ai/coding-agent-integration.md), [Deployment](09-deployment-and-operations-specification.md) and [Dafny assurance](../verification/dafny-assurance-plan.md).
 
-## 9. Open questions
+## 10. Open questions
 
 - Which identity/MFA baseline is required for the first hosted pilot?
 - What runner isolation is achievable within initial hosting budgets?
 - Which security scanner versions and policies become release gates?
 - What audit retention and deletion policy applies to hosted and self-hosted instances?
 
-## 10. Change history
+## 11. Change history
 
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
+| 0.2.0 | 2026-12-30 | Project maintainer | Add GitHub import, upstream download and API safety controls | Proposed |
 | 0.1.0 | 2026-12-30 | Project maintainer | Initial mandatory security baseline | Proposed |
