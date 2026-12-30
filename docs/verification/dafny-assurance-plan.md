@@ -1,0 +1,68 @@
+# Dafny Formal Assurance Plan
+
+| Field | Value |
+|---|---|
+| Document ID | COBIT-FORMAL-001 |
+| Version | 0.1.0 |
+| Status | Proposed |
+| Owner | Formal methods and component owners |
+| Scope | Selected Cobit-owned authorization, workflow and marketplace policies |
+
+## 1. Purpose
+
+Formalize critical Cobit-owned logic that benefits from explicit invariants and state-machine reasoning. Dafny is an assurance tool, not a replacement for Forgejo, runtime testing, security engineering or full-system verification.
+
+## 2. Initial proof targets
+
+### A. Access-control policy
+Model principals, organizations, repositories, roles and capabilities. Prove that unauthorized principals cannot read/write a protected resource under the model's assumptions; role changes and revocation invalidate prohibited access.
+
+### B. Marketplace publication lifecycle
+Model Draft, Submitted, InReview, Published, Suspended, Rejected and Withdrawn. Prove that only an authorized publisher/reviewer can perform transitions; a withdrawn or suspended listing cannot be newly installed/deployed; publication requires all mandatory metadata checks.
+
+### C. AI action approval
+Model request, preview, approval, expiry, consumption, cancellation and denial. Prove approval binds to exact action parameters and cannot be replayed or widened.
+
+### D. Webhook processing
+Model event identity, replay, duplicate delivery and applied state. Prove idempotent processing at the abstract event-store boundary.
+
+### E. Runner capability policy
+Model job class, trust tier, worker identity, available secrets and resource scopes. Prove an untrusted job cannot receive production-secret capabilities in the abstract policy model.
+
+## 3. Proof obligations and evidence
+
+Each model must state stable requirement ID; state variables and transition functions; preconditions, postconditions and invariants; explicit environmental assumptions; adversarial/invalid transitions; Dafny version and verification command; and mapping to executable implementation and integration tests.
+
+## 4. Model-to-code boundary
+
+A Dafny proof proves the modeled property under the modeled assumptions. It does not prove Forgejo, the browser, database, network, container runtime, OpenCode, a scanner or an implementation automatically conforms. Cobit must establish a reviewed refinement/contract mapping, test the actual integration and state exactly what remains outside the proof.
+
+## 5. Proposed repository structure
+
+~~~text
+dafny/
+├── access-control/
+├── marketplace/
+├── agent-approval/
+├── webhook-idempotency/
+└── runner-policy/
+~~~
+
+## 6. CI
+
+Pin the Dafny toolchain and run verification on every relevant change. Proof failures block acceptance of the affected policy module. Avoid unchecked assumptions and disabled verification; every assumption must be reviewed.
+
+## 7. Acceptance
+
+A proof is accepted only after successful verification, independent inspection of the model and assumptions, link to requirement IDs, and a documented implementation correspondence plus runtime tests.
+
+## 8. References
+
+- https://dafny.org/dafny/
+- https://dafny.org/dafny/DafnyRef/DafnyRef
+
+## 9. Change history
+
+| Version | Date | Author | Summary | Approval |
+|---|---|---|---|---|
+| 0.1.0 | 2026-12-30 | Project maintainer | Initial Dafny assurance plan | Proposed |

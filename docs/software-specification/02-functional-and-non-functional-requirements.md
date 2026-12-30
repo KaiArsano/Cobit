@@ -1,0 +1,98 @@
+# Functional and Non-Functional Requirements Specification
+
+| Field | Value |
+|---|---|
+| Document ID | COBIT-SS-02 |
+| Version | 0.1.0 |
+| Status | Proposed |
+| Owner | Product and engineering |
+| Approver | Project maintainer |
+| Scope | Cobit platform, forge workflows and Discover |
+
+## 1. Purpose
+
+Define user-visible behaviour and quality constraints. Forgejo-native features are requirements for the integrated product even where their implementation belongs upstream.
+
+## 2. Functional requirements
+
+### 2.1 Identity and organizations
+
+- COBIT-FR-001: Users MUST be able to register, authenticate, manage profile settings and recover access through configured identity mechanisms.
+- COBIT-FR-002: Authorized users MUST be able to create organizations, manage members and assign roles.
+- COBIT-FR-003: Users MUST be able to configure SSH keys and scoped access tokens.
+- COBIT-FR-004: Cobit MUST expose clear account and organization boundaries.
+
+### 2.2 Repositories and collaboration
+
+- COBIT-FR-010: Users MUST be able to create, import, clone, browse and manage repositories.
+- COBIT-FR-011: Users MUST be able to browse files, commits, branches, tags, releases and repository history.
+- COBIT-FR-012: Users MUST be able to open, review, comment on and merge pull requests subject to repository policy.
+- COBIT-FR-013: Users MUST be able to create and track issues, milestones and project boards.
+- COBIT-FR-014: Repository visibility and access MUST follow the forge's authorization model.
+- COBIT-FR-015: Repository pages MUST expose both beginner explanations and advanced Git details.
+
+### 2.3 CI, packages and integrations
+
+- COBIT-FR-020: Cobit MUST expose workflow status and logs from the selected CI system.
+- COBIT-FR-021: Cobit MUST expose supported package and release metadata.
+- COBIT-FR-022: Authorized integrations MUST be able to receive webhooks and use documented APIs.
+- COBIT-FR-023: Failed integrations MUST display recoverable and understandable status.
+
+### 2.4 Cobit Discover marketplace
+
+- COBIT-FR-030: Visitors MUST be able to browse listings without first creating a repository.
+- COBIT-FR-031: Listings MUST support categories, search, filters, collections and plain-language descriptions.
+- COBIT-FR-032: Each listing MUST show publisher, source repository, licence, release/version, platform requirements and available evidence.
+- COBIT-FR-033: Listing actions MUST state what will happen: view source, use a template, open a demo, connect an integration, or deploy to an approved sandbox.
+- COBIT-FR-034: A user MUST be able to create a repository from an approved starter template through a guided flow.
+- COBIT-FR-035: Publishers MUST be able to submit, update, suspend and withdraw listings under review policy.
+- COBIT-FR-036: Cobit MUST distinguish publisher identity verification, editorial featuring, automated scan results and any independent security review.
+- COBIT-FR-037: Unreviewed listings MUST NOT execute automatically on the Cobit host.
+- COBIT-FR-038: Users MUST be able to report misleading, malicious or abandoned listings.
+
+### 2.5 AI coding assistance
+
+- COBIT-FR-040: Users MAY connect a coding agent such as OpenCode to a selected workspace.
+- COBIT-FR-041: AI tools MUST use scoped workspace access and explicit action permissions.
+- COBIT-FR-042: AI-generated changes MUST be reviewable as diffs before commit or pull-request creation.
+- COBIT-FR-043: AI features MUST be optional and must not block core Git workflows.
+- COBIT-FR-044: Model provider, data transmission and configured tool access MUST be visible to the user.
+
+## 3. Non-functional requirements
+
+- COBIT-NFR-001 Availability: component failures must be isolated; repository browsing must not depend on AI availability.
+- COBIT-NFR-002 Performance: user-facing routes must have measurable latency budgets established through prototype benchmarks.
+- COBIT-NFR-003 Scalability: stateless portal services should scale separately from Git storage, databases and CI workers.
+- COBIT-NFR-004 Accessibility: core workflows must be keyboard accessible and tested with assistive technology.
+- COBIT-NFR-005 Usability: essential first-time flows must use plain language and explain irreversible actions.
+- COBIT-NFR-006 Security: authentication, authorization, tenant isolation, runner isolation, audit and backup controls are mandatory.
+- COBIT-NFR-007 Maintainability: prefer upstream components and documented integration adapters over long-lived forks.
+- COBIT-NFR-008 Portability: initial deployment must support a documented container-based self-hosted environment.
+- COBIT-NFR-009 Compatibility: standard Git clients and documented forge APIs must be supported.
+- COBIT-NFR-010 Observability: platform operators must have service health, metrics, structured logs and alerting.
+- COBIT-NFR-011 Privacy: user repository contents, private issues, tokens and AI context must not leak across tenants.
+- COBIT-NFR-012 Recoverability: backups and restore procedures must be tested, not merely configured.
+
+## 4. Priority
+
+Must requirements define the initial product boundary. Should requirements may be staged after an approved MVP. May requirements are optional and cannot weaken a Must requirement.
+
+## 5. Verification and acceptance
+
+Each requirement must map to one or more unit, integration, end-to-end, security, accessibility, performance, inspection or formal-verification artefacts. Requirements without evidence remain unaccepted.
+
+## 6. Dependencies and related documents
+
+See [Architecture](04-architecture-and-system-design-specification.md), [Security](07-security-and-privacy-specification.md), [Testing](08-testing-and-verification-specification.md) and [Cobit Discover](../marketplace/cobit-discover-specification.md).
+
+## 7. Open questions
+
+- Final latency, throughput and storage growth budgets.
+- Exact supported forge compatibility and migration scope.
+- Marketplace moderation and publisher verification workflow.
+
+## 8. Change history
+
+| Version | Date | Author | Summary | Approval |
+|---|---|---|---|---|
+| 0.1.0 | 2026-12-30 | Project maintainer | Initial requirements baseline | Proposed |
