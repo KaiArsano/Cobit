@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | COBIT-SS-07 |
-| Version | 0.3.0 |
+| Version | 0.4.0 |
 | Status | Proposed; mandatory baseline |
 | Owner | Security authority / project maintainer |
 | Approver | Project maintainer |
@@ -38,6 +38,9 @@ Avast or another desktop antivirus may protect an endpoint device. It does not s
 - COBIT-SEC-015: Community content MUST support reporting, moderation, blocking or equivalent protective controls, rate limits and abuse handling; moderator powers MUST be scoped to the relevant community.
 - COBIT-SEC-016: Platform News and Application News MUST preserve source, author, scope and publication provenance. Imported or community-authored content MUST NOT be represented as an official maintainer announcement without verification.
 - COBIT-SEC-017: Chat-provider credentials and administrative APIs MUST remain server-side; user-facing clients receive only the minimum capabilities required for their session.
+- COBIT-SEC-018: Model downloads MUST be pinned to an immutable revision and a validated repository-relative path; provider destinations MUST be constructed from an approved fixed origin.
+- COBIT-SEC-019: Cobit MUST NOT execute, deserialize, unpack or run downloaded model files in its portal/API process. Pickle-based formats MUST carry a clear loading-risk warning.
+- COBIT-SEC-020: The Model Hub MUST disclose upstream licence and gated-access status; it MUST NOT treat public visibility as reuse permission or collect provider access tokens in the initial implementation.
 
 ## 4. Security tool integration
 
@@ -77,7 +80,17 @@ None of these labels means "guaranteed safe". A publisher's own claims must not 
 - Respect GitHub API rate limits, conditional requests, cache validators and retry/backoff headers. Do not distribute or share API tokens to bypass limits.
 - Provide report/correction and upstream-owner claim paths for automatically generated listings; record takedown/withdrawal decisions and invalidate stale metadata.
 
-## 7. Community and News security
+## 7. AI Model Hub security
+
+Model names, model cards, tags, revisions, file paths, metadata, digests and file-tree results are untrusted provider data. Fetch provider metadata only from an approved fixed HTTPS origin. Never use a browser-supplied arbitrary URL as a server-side fetch target.
+
+File listing and download requests MUST use an immutable commit revision and validate the model identifier and every repository-relative path segment. Reject absolute paths, traversal segments, backslashes, control characters and malformed revisions. Construct download destinations only on the approved provider origin. Large model binaries should be downloaded directly by the user's browser or local official CLI; Cobit must not proxy or re-host them in the MVP.
+
+Prefer Safetensors where available, but do not present file format as a blanket safety certification. Common pickle-based model formats must be visibly identified because deserialization in some ML tooling can execute code. Cobit does not import, deserialize, execute, unpack, convert or run model files in the first slice.
+
+Missing licence metadata must be shown as missing, not interpreted as open source. Gated models remain subject to upstream publisher access requirements. Do not collect or store Hugging Face access tokens; users authenticate to the provider on their own device when required. Upstream digest fields must be labelled as provider-supplied unless Cobit independently downloads and verifies the corresponding bytes.
+
+## 8. Community and News security
 
 Community messages, uploaded media, links, previews and user profiles are untrusted content. Apply content-type and size limits, safe Markdown/HTML rendering, malware scanning where uploads are supported, anti-spam/rate controls, user reporting, moderator action logs and an appeal/correction process. Do not expose private community membership or message metadata to public application pages.
 
@@ -87,29 +100,30 @@ Matrix federation, if selected, introduces cross-server data replication and mod
 
 News items must be labelled by type and origin: Cobit announcement, verified application-maintainer announcement, release-derived update, community contribution or external publication. External articles should be linked and summarized with attribution rather than copied in full. A project's News feed must not imply that every linked item is endorsed by the maintainer.
 
-## 8. AI trust boundary
+## 9. AI trust boundary
 
 Model output, prompts, repository files, issue text, PR comments, MCP results and external web pages are untrusted data. The model cannot grant itself permissions or mark a command approved. The execution broker independently checks the user, workspace, action, exact arguments, approval expiry and policy.
 
-## 9. Verification and acceptance
+## 10. Verification and acceptance
 
 Security acceptance requires threat modeling, dependency inventory, secret handling review, tenant-isolation tests, runner escape tests, permission-denial tests, marketplace abuse tests, AI approval bypass tests, vulnerability response process, backup restore evidence and log-redaction checks.
 
-## 10. Related documents
+## 11. Related documents
 
-See [Architecture](04-architecture-and-system-design-specification.md), [Security tooling](../security/security-tooling.md), [AI integration](../ai/coding-agent-integration.md), [Community Platform](../community/community-platform-specification.md), [News and Updates](../news/news-and-updates-specification.md), [Deployment](09-deployment-and-operations-specification.md) and [Dafny assurance](../verification/dafny-assurance-plan.md).
+See [Architecture](04-architecture-and-system-design-specification.md), [Security tooling](../security/security-tooling.md), [AI integration](../ai/coding-agent-integration.md), [AI Model Hub](../ai/model-hub-specification.md), [Community Platform](../community/community-platform-specification.md), [News and Updates](../news/news-and-updates-specification.md), [Deployment](09-deployment-and-operations-specification.md) and [Dafny assurance](../verification/dafny-assurance-plan.md).
 
-## 11. Open questions
+## 12. Open questions
 
 - Which identity/MFA baseline is required for the first hosted pilot?
 - What runner isolation is achievable within initial hosting budgets?
 - Which security scanner versions and policies become release gates?
 - What audit retention and deletion policy applies to hosted and self-hosted instances?
 
-## 12. Change history
+## 13. Change history
 
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
+| 0.4.0 | 2026-12-30 | Project maintainer | Add AI Model Hub model-download and file-handling safety requirements | Proposed |
 | 0.3.0 | 2026-12-30 | Project maintainer | Add community moderation and News provenance requirements | Proposed |
 | 0.2.0 | 2026-12-30 | Project maintainer | Add GitHub import, upstream download and API safety controls | Proposed |
 | 0.1.0 | 2026-12-30 | Project maintainer | Initial mandatory security baseline | Proposed |
