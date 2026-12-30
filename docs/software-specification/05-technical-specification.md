@@ -87,7 +87,7 @@ A technology is accepted only after a runnable integration spike, licence review
 
 ## 7. Dependencies and related documents
 
-See [OSS selection matrix](../architecture/oss-selection-matrix.md), [Deployment](09-deployment-and-operations-specification.md) and the individual AI/security specifications.
+See [OSS selection matrix](../architecture/oss-selection-matrix.md), [Language and proof-tool baseline](../architecture/language-and-proof-baseline.md), [Deployment](09-deployment-and-operations-specification.md), [Community Platform](../community/community-platform-specification.md), [News and Updates](../news/news-and-updates-specification.md) and the individual AI/security specifications.
 
 ## 8. Open questions
 
