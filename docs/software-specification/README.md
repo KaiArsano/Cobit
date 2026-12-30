@@ -42,6 +42,7 @@ All specifications in this baseline are proposals until reviewed and explicitly 
 - [Language and proof-tool baseline](../architecture/language-and-proof-baseline.md)
 - [AI Model Hub](../ai/model-hub-specification.md)
 - [AI Model Hub application](../../apps/model-hub/README.md)
+- [AI Model Hub architecture decision (ADR-0005)](../decisions/ADR-0005-ai-model-hub.md)
 - [AI coding-agent integration](../ai/coding-agent-integration.md)
 - [Security toolchain](../security/security-tooling.md)
 - [Dafny assurance plan](../verification/dafny-assurance-plan.md)
