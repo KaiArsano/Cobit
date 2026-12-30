@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | COBIT-SS-03 |
-| Version | 0.1.0 |
+| Version | 0.2.0 |
 | Status | Proposed |
 | Owner | Product design |
 | Approver | Project maintainer |
@@ -32,6 +32,8 @@ Proposed top-level areas:
 - Build: workflows, packages and releases.
 - AI Workspace: connected coding-agent sessions and reviewable changes.
 - Organizations: members, permissions and administration.
+- Communities: user-created spaces, channel navigation, membership and moderation.
+- News: platform-wide announcements and followed project updates.
 
 ## 4. First-time experience
 
@@ -51,6 +53,25 @@ The catalogue should have accessible filters for intended use, experience level,
 
 A GitHub-imported card MUST display the upstream repository owner, a clear **Open original repository** link, GitHub star/fork counts with labels, the detected licence and the metadata sync time. Show an app icon only when the source image is identified as a project icon; otherwise show a neutral category icon and place the GitHub account avatar beside the maintainer attribution. The primary button MUST describe the actual action: **Install**, **Download release**, or **Download source (.zip)**. Never call a source-code archive an installer.
 
+## 5.1 Application and project page
+
+Every application/project page MUST expose a stable **News** section in its primary navigation. The proposed page areas are:
+- **Overview** — purpose, screenshots, publisher, status and key actions.
+- **Releases** — version history, release notes and linked artifacts.
+- **Repository** — source, branches and contribution entry points where available.
+- **News** — announcements and updates specifically associated with this application/project.
+- **Community** — official community links and relevant community spaces, when configured.
+- **Security** — licence, provenance, signatures and scan evidence.
+- **Contributors** — maintainer and contributor attribution supported by source data.
+
+The application News section is not merely a link to the global News page. It is a project-filtered feed with its own URL and subscription control. A project announcement may also appear in the platform-wide feed when its publisher explicitly gives it platform-wide distribution or Cobit editorially features it. Both appearances retain the same canonical post identity.
+
+## 5.2 Community experience
+
+A community is independent of a repository and may be created around a topic, learning group, organization or application. Community pages provide an overview, member list, roles and channel list. The first release prioritizes text channels, threaded replies, mentions, notifications, membership controls and moderator tools. Voice/video rooms are later scope and must not delay reliable text communication.
+
+The interface must distinguish a community conversation from an official project announcement, release note or security advisory. Community posts are not automatically official application news.
+
 ## 6. Advanced developer experience
 
 Repository pages must provide direct access to source browsing, branches, commits, pull requests, issue tracking, workflows and settings. Advanced actions should remain available through keyboard navigation and direct links.
@@ -65,10 +86,11 @@ Use moderated usability sessions with both first-time users and developers. A no
 
 ## 9. Dependencies and related documents
 
-Primer is a design reference for component patterns and accessible interface principles, not a mandate to copy GitHub branding. See [References](../references/official-documentation.md), [Product](01-general-product-specification.md) and [Cobit Discover](../marketplace/cobit-discover-specification.md).
+Primer is a design reference for component patterns and accessible interface principles, not a mandate to copy GitHub branding. See [References](../references/official-documentation.md), [Product](01-general-product-specification.md), [Cobit Discover](../marketplace/cobit-discover-specification.md), [Community Platform](../community/community-platform-specification.md) and [News and Updates](../news/news-and-updates-specification.md).
 
 ## 10. Change history
 
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
+| 0.2.0 | 2026-12-30 | Project maintainer | Specify application News tabs and community navigation | Proposed |
 | 0.1.0 | 2026-12-30 | Project maintainer | Initial UX specification | Proposed |
