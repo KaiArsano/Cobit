@@ -4,14 +4,14 @@
 |---|---|
 | Document family | Cobit product and technical specification |
 | Document ID | COBIT-SS-000 |
-| Version | 0.1.0 |
+| Version | 0.2.0 |
 | Status | Proposed baseline |
 | Owner | Project maintainer |
 | Scope | Cobit platform, portal, integrations and marketplace |
 
 ## 1. Purpose and scope
 
-This directory follows the thirteen-area Software Specification structure from the project's Spec framework. It defines the product, observable requirements, user experience, architecture, technologies, data and interfaces, security, verification, deployment, exception handling, project execution, change control and repository structure.
+This directory follows the thirteen-area Software Specification structure from the project's Spec framework. It defines the product, observable requirements, user experience, architecture, technologies, data and interfaces, security, verification, deployment, exception handling, project execution, change control and repository structure. Product-specific supporting specifications define the Community Platform, News system, Discover experience and language/proof-tool baseline.
 
 All specifications in this baseline are proposals until reviewed and explicitly approved.
 
@@ -37,6 +37,9 @@ All specifications in this baseline are proposals until reviewed and explicitly 
 
 - [OSS selection matrix](../architecture/oss-selection-matrix.md)
 - [Cobit Discover marketplace](../marketplace/cobit-discover-specification.md)
+- [Community platform](../community/community-platform-specification.md)
+- [News and updates](../news/news-and-updates-specification.md)
+- [Language and proof-tool baseline](../architecture/language-and-proof-baseline.md)
 - [AI coding-agent integration](../ai/coding-agent-integration.md)
 - [Security toolchain](../security/security-tooling.md)
 - [Dafny assurance plan](../verification/dafny-assurance-plan.md)
@@ -47,7 +50,7 @@ All specifications in this baseline are proposals until reviewed and explicitly 
 
 Cobit uses Forgejo as the proposed Git forge engine. It does not initially reimplement Git transport, repository object storage, pull-request algorithms, issue tracking, CI execution or package registry protocols. Cobit will integrate the selected OSS systems through documented APIs and events.
 
-Cobit-owned differentiating work includes a friendly product portal and first-run onboarding; Cobit Discover; curated starter-project journeys; integration adapters and unified activity views; AI coding-agent integration and Cobit-specific approval/context policy; and product-level UX.
+Cobit-owned differentiating work includes a friendly product portal and first-run onboarding; Cobit Discover; user-created communities and communication; platform and application/project News; curated starter-project journeys; integration adapters and unified activity views; AI coding-agent integration and Cobit-specific approval/context policy; and product-level UX.
 
 ## 5. Normative language and status
 
@@ -71,4 +74,5 @@ A successful proof of an abstract model is not automatically proof of a deployed
 
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
+| 0.2.0 | 2026-12-30 | Project maintainer | Add Community, News and language/proof supporting specifications | Proposed |
 | 0.1.0 | 2026-12-30 | Project maintainer | Initial Cobit specification catalogue | Proposed |
