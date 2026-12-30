@@ -103,7 +103,7 @@ Test schema validation, authorization, tenant isolation, webhook signature verif
 
 ## 9. Related documents
 
-See [Architecture](04-architecture-and-system-design-specification.md), [Security](07-security-and-privacy-specification.md), [Cobit Discover](../marketplace/cobit-discover-specification.md), [GitHub Catalogue Adapter](../marketplace/github-catalog-adapter.md) and [AI integration](../ai/coding-agent-integration.md).
+See [Architecture](04-architecture-and-system-design-specification.md), [Security](07-security-and-privacy-specification.md), [Cobit Discover](../marketplace/cobit-discover-specification.md), [Community Platform](../community/community-platform-specification.md), [News and Updates](../news/news-and-updates-specification.md), [GitHub Catalogue Adapter](../marketplace/github-catalog-adapter.md) and [AI integration](../ai/coding-agent-integration.md).
 
 ## 10. Open questions
 
