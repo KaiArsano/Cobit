@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | COBIT-PLAN-001 |
-| Version | 0.2.0 |
+| Version | 0.3.0 |
 | Status | Proposed |
 | Owner | Project maintainer |
 | Updated | 2026-12-30 |
@@ -21,6 +21,7 @@ The project is specification-first and OSS-integration-first. Each phase has a d
 | 02 | Cobit portal foundation | Portal shell, authentication integration, navigation, user/org context | AuthZ, usability and contract tests |
 | 03 | Core collaboration UX | Repository, pull request, issue, review and release experiences | End-to-end collaboration tests |
 | 04 | Cobit Discover MVP | Listing catalogue, search, categories, publisher submission and template creation | Novice usability and marketplace lifecycle tests |
+| 04A | AI Model Hub | Public model discovery, upstream model metadata, immutable-revision file listing and direct downloads | Model ID/path/revision tests; licence/gating disclosure; no binary execution or proxying |
 | 05 | Community integration | Community creation/discovery, membership, channels, roles, moderation and chat adapter pilot | Identity, membership-revocation, moderation and provider-isolation tests |
 | 06 | News and project feeds | Platform News, application/project News tabs, provenance, subscriptions and notifications | Scope, attribution, publication and feed-filtering tests |
 | 07 | CI and artifact integration | Forgejo Actions/runner integration, status and logs | Runner isolation and workflow tests |
@@ -33,7 +34,7 @@ The project is specification-first and OSS-integration-first. Each phase has a d
 
 ## 3. MVP boundary
 
-The MVP should focus on Forgejo integration; Cobit sign-in/onboarding and a clean portal shell; repository create/import and basic collaboration; Cobit Discover catalogue and starter-template creation; safe, explainable listing metadata and publisher workflow; a first-class Community text-chat experience through a selected OSS adapter; platform News and application/project News pages; basic CI status display; and minimum platform controls, backups and monitoring.
+The MVP should focus on Forgejo integration; Cobit sign-in/onboarding and a clean portal shell; repository create/import and basic collaboration; Cobit Discover catalogue and starter-template creation; safe, explainable listing metadata and publisher workflow; AI model search and revision-pinned upstream downloads; a first-class Community text-chat experience through a selected OSS adapter; platform News and application/project News pages; basic CI status display; and minimum platform controls, backups and monitoring.
 
 AI execution and managed marketplace app deployment should follow after the runner and isolation baseline is proven. Voice/video community features remain later scope until the text-chat service, moderation and privacy model are reliable.
 
@@ -63,5 +64,6 @@ AI execution and managed marketplace app deployment should follow after the runn
 
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
+| 0.3.0 | 2026-12-30 | Project maintainer | Add AI Model Hub delivery milestone | Proposed |
 | 0.2.0 | 2026-12-30 | Project maintainer | Insert Community and News phases and revise execution sequence | Proposed |
 | 0.1.0 | 2026-12-30 | Project maintainer | Initial phased roadmap | Proposed |
