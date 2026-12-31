@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | COBIT-DISCOVER-001 |
-| Version | 0.3.0 |
+| Version | 0.4.0 |
 | Status | Proposed; core differentiator |
 | Owner | Product and marketplace |
 | Approver | Project maintainer |
@@ -22,6 +22,7 @@ A repository is a source-code container. A marketplace listing is a human-readab
 - Developer tools: CLIs, editors, extensions, build tools and utilities.
 - Integrations: OAuth apps, webhooks, plugins and service connectors.
 - AI tools: coding agents, agent skills and MCP server integrations.
+- AI models: model repositories, model cards, immutable revisions, model-weight files and provider-hosted downloads; the initial provider is Hugging Face.
 - Workflows: reusable CI pipelines and project automation recipes.
 - Learning kits: guided projects, tutorials and exercises that lead to an actual repository.
 
@@ -30,7 +31,7 @@ A repository is a source-code container. A marketplace listing is a human-readab
 1. Visitor opens Discover.
 2. Visitor chooses a goal in plain language (for example, "I want to build a website" or "I want to explore automation tools").
 3. Discover shows appropriate items with skill level, expected result, requirements and clear descriptions.
-4. Visitor opens a listing to inspect its publisher, source, licence, requirements, supported platforms, release and evidence.
+4. Visitor opens a listing to inspect its publisher, source, licence, requirements, supported platforms, release and evidence. AI model listings additionally show model task, library, model revision, gating/access state, model size, file formats and upstream model-card link.
 5. Visitor chooses a typed action: View source, Try demo, Use template, Install through a supported package channel, Connect integration or Deploy to an isolated environment.
 6. Cobit explains the next steps and guides the user through the selected workflow.
 7. After use, Cobit may offer a tutorial, documentation, issue tracker or contribution path.
@@ -50,7 +51,8 @@ Each listing includes:
 - requested permissions and external services;
 - issues/support contact and release notes;
 - SBOM, artifact digest, signature status and scan evidence when provided or generated;
-- clear limitations and known vulnerabilities where applicable.
+- clear limitations and known vulnerabilities where applicable;
+- for AI models: model identifier, provider, immutable commit revision, task, supported library, file list, file sizes, available provider-supplied digests, gated-access state and format-specific loading warnings.
 
 ### 4.1 GitHub-backed automatic listings
 
@@ -100,6 +102,16 @@ A Discover listing represents a software project or application, and its detail 
 The News section MUST show project-scoped updates and distinguish verified maintainer announcements, source-derived release updates, security advisories, community contributions and attributed external items. It must have a stable project-specific URL and a follow/notification control. It is not merely a link to platform News. Platform News may feature a project post only when its distribution scope explicitly permits it; both views refer to the same canonical post.
 
 When configured, the page may also display a **Community** section linking to a verified official project community. A community message is not automatically a News post, and a community link is not official until verified under the community specification.
+
+## 4.3 AI Model Hub listing and download
+
+AI model listings are a distinct Discover category, not ordinary application installers. The first provider integration is Hugging Face Hub. Model listings MUST show the upstream publisher and canonical model page, task/library metadata, licence when detected, gated-access state, repository revision and file formats. Missing licence information remains explicitly missing.
+
+Users may download individual files from an immutable revision or copy a local Hugging Face CLI command pinned to that same revision for a complete model snapshot. Individual file downloads MUST redirect to the upstream provider; Cobit does not proxy or re-host large model weights in the first implementation. Download actions must identify the expected file size and available integrity metadata.
+
+Safetensors files are highlighted, and common pickle-based weight formats receive a clear deserialization-risk warning. This is an explanatory signal, not a safety certification. Cobit never executes, deserializes or performs inference with downloaded model files in the first implementation. Gated models remain governed by upstream access requirements; Cobit does not collect users' provider tokens.
+
+See [AI Model Hub specification](../ai/model-hub-specification.md) for the API, security, acceptance and implementation boundaries.
 
 ## 5. Listing actions
 
@@ -154,7 +166,7 @@ Ratings and reviews require spam controls and moderation. Ranking must not punis
 
 ## 10. MVP versus later versions
 
-MVP: catalogue browsing, goal-based categories, on-demand automatic import of public GitHub repositories, source attribution, GitHub release/source download links, listing details, curated collections, optional publisher claims, manifest validation and repository-template creation.
+MVP: catalogue browsing, goal-based categories, on-demand automatic import of public GitHub repositories, source attribution, GitHub release/source download links, AI model search and metadata, revision-pinned Hugging Face file downloads, listing details, curated collections, optional publisher claims, manifest validation and repository-template creation.
 
 Later: disposable previews, signed artifact distribution, integrations marketplace, app deployment, advanced trust scoring and community ratings. These depend on runner isolation, moderation staffing and artifact verification.
 
@@ -171,12 +183,14 @@ Test novice discovery, listing schema attacks, publisher ownership, licence disp
 - [Security](../software-specification/07-security-and-privacy-specification.md)
 - [Community platform](../community/community-platform-specification.md)
 - [News and updates](../news/news-and-updates-specification.md)
+- [AI Model Hub](../ai/model-hub-specification.md)
 - [Dafny assurance](../verification/dafny-assurance-plan.md)
 
 ## 13. Change history
 
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
+| 0.4.0 | 2026-12-30 | Project maintainer | Add AI model listings and revision-pinned Hub downloads | Proposed |
 | 0.3.0 | 2026-12-30 | Project maintainer | Specify application page News and verified community integration | Proposed |
 | 0.2.0 | 2026-12-30 | Project maintainer | Add automatic GitHub-backed listings and upstream download attribution | Proposed |
 | 0.1.0 | 2026-12-30 | Project maintainer | Initial Cobit Discover specification | Proposed |

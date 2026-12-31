@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | COBIT-SS-05 |
-| Version | 0.2.0 |
+| Version | 0.3.0 |
 | Status | Proposed |
 | Owner | Engineering and architecture |
 | Approver | Project maintainer |
@@ -27,6 +27,7 @@ Choose proven technologies by subsystem and make every dependency replaceable be
 | Git storage | Forgejo-managed Git repositories | Do not duplicate Git object storage |
 | CI | Forgejo Actions initially | Integrate; isolate runners and validate compatibility |
 | AI coding agent | OpenCode SDK/runtime candidate | Integrate through isolated adapter |
+| AI Model Hub | TypeScript/Next.js vertical slice; Hugging Face Hub REST API as first provider | Search public metadata, inspect revision-pinned files and redirect downloads upstream; no binary proxy or inference |
 | Alternative AI | Kilo Code | Evaluate as an optional adapter/client |
 | Search | PostgreSQL full-text search initially | Replace with dedicated search only after benchmarks |
 | Reverse proxy/TLS | Caddy or an equivalent maintained proxy | TLS termination and routing |
@@ -39,6 +40,8 @@ This baseline is proposed. Pin exact versions after a compatibility spike. Do no
 ## 3. Language and proof-tool baseline
 
 The approved proposed baseline for Cobit-owned code is **Rust + TypeScript + SQL + Dafny**. This is a deliberately small core set; it is not a requirement to rewrite adopted upstream components in these languages.
+
+The first AI Model Hub slice uses TypeScript for its user interface and server-side provider adapter. It does not require a Rust worker or persistent SQL tables for read-only model discovery and direct upstream downloads. Add those only when managed caching, resumable transfer, artifact verification or a measured workload justifies them.
 
 | Technology | Role in Cobit | Policy |
 |---|---|---|
@@ -87,7 +90,7 @@ A technology is accepted only after a runnable integration spike, licence review
 
 ## 7. Dependencies and related documents
 
-See [OSS selection matrix](../architecture/oss-selection-matrix.md), [Language and proof-tool baseline](../architecture/language-and-proof-baseline.md), [Deployment](09-deployment-and-operations-specification.md), [Community Platform](../community/community-platform-specification.md), [News and Updates](../news/news-and-updates-specification.md) and the individual AI/security specifications.
+See [OSS selection matrix](../architecture/oss-selection-matrix.md), [Language and proof-tool baseline](../architecture/language-and-proof-baseline.md), [AI Model Hub](../ai/model-hub-specification.md), [Deployment](09-deployment-and-operations-specification.md), [Community Platform](../community/community-platform-specification.md), [News and Updates](../news/news-and-updates-specification.md) and the individual AI/security specifications.
 
 ## 8. Open questions
 
@@ -102,5 +105,6 @@ See [OSS selection matrix](../architecture/oss-selection-matrix.md), [Language a
 
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
+| 0.3.0 | 2026-12-30 | Project maintainer | Add Hugging Face-backed AI Model Hub integration boundary | Proposed |
 | 0.2.0 | 2026-12-30 | Project maintainer | Select Rust, TypeScript, SQL and Dafny core baseline | Proposed |
 | 0.1.0 | 2026-12-30 | Project maintainer | Initial technical baseline | Proposed |

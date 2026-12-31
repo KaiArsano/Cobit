@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | COBIT-SS-02 |
-| Version | 0.2.0 |
+| Version | 0.3.0 |
 | Status | Proposed |
 | Owner | Product and engineering |
 | Approver | Project maintainer |
@@ -76,6 +76,16 @@ Define user-visible behaviour and quality constraints. Forgejo-native features a
 - COBIT-FR-064: Users MUST be able to follow applications/projects and manage News notification preferences.
 - COBIT-FR-065: Private project News MUST remain private across feeds, search, caches and notifications.
 
+### 2.8 AI Model Hub
+
+- COBIT-FR-070: Users MUST be able to search and filter publicly discoverable AI models from configured upstream providers.
+- COBIT-FR-071: A model page MUST display the canonical upstream publisher/model identity, model task, detected licence, gating/access state, available revision and relevant file metadata.
+- COBIT-FR-072: Individual model-file download actions MUST be pinned to an immutable revision and a validated repository-relative file path.
+- COBIT-FR-073: Users MUST be able to obtain a revision-pinned full-snapshot command for an enabled provider when supported.
+- COBIT-FR-074: Cobit MUST distinguish Safetensors from common pickle-based weight formats and display a loading-risk warning for the latter.
+- COBIT-FR-075: The first Model Hub implementation MUST NOT execute, deserialize, unpack, proxy or persist third-party model binaries, and MUST NOT collect provider access tokens.
+- COBIT-FR-076: Missing model licence metadata and gated access requirements MUST be clearly disclosed.
+
 ## 3. Non-functional requirements
 
 - COBIT-NFR-001 Availability: component failures must be isolated; repository browsing must not depend on AI availability.
@@ -93,6 +103,8 @@ Define user-visible behaviour and quality constraints. Forgejo-native features a
 - COBIT-NFR-013 Community safety: user-generated content workflows must include rate limits, reporting, moderation and auditable scoped permissions.
 - COBIT-NFR-014 Content provenance: News items must preserve canonical source, author, scope, publication time and edit/withdrawal history.
 - COBIT-NFR-015 Feed confidentiality: private project/community content must not leak through indexing, caching, notification or global-feed paths.
+- COBIT-NFR-016 Model provenance: model downloads must retain the upstream provider identity and immutable revision.
+- COBIT-NFR-017 Download boundary: large model files should transfer directly from the upstream provider; Cobit must not become an untrusted model-execution environment.
 
 ## 4. Priority
 
@@ -104,7 +116,7 @@ Each requirement must map to one or more unit, integration, end-to-end, security
 
 ## 6. Dependencies and related documents
 
-See [Architecture](04-architecture-and-system-design-specification.md), [Security](07-security-and-privacy-specification.md), [Testing](08-testing-and-verification-specification.md), [Cobit Discover](../marketplace/cobit-discover-specification.md), [Community Platform](../community/community-platform-specification.md) and [News and Updates](../news/news-and-updates-specification.md).
+See [Architecture](04-architecture-and-system-design-specification.md), [Security](07-security-and-privacy-specification.md), [Testing](08-testing-and-verification-specification.md), [Cobit Discover](../marketplace/cobit-discover-specification.md), [Community Platform](../community/community-platform-specification.md) and [News and Updates](../news/news-and-updates-specification.md), [AI Model Hub](../ai/model-hub-specification.md).
 
 ## 7. Open questions
 
@@ -116,5 +128,6 @@ See [Architecture](04-architecture-and-system-design-specification.md), [Securit
 
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
+| 0.3.0 | 2026-12-30 | Project maintainer | Add AI Model Hub and revision-pinned model download requirements | Proposed |
 | 0.2.0 | 2026-12-30 | Project maintainer | Add Community and platform/application News requirements | Proposed |
 | 0.1.0 | 2026-12-30 | Project maintainer | Initial requirements baseline | Proposed |

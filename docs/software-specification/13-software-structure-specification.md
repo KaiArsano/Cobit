@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | COBIT-SS-13 |
-| Version | 0.2.0 |
+| Version | 0.3.0 |
 | Status | Proposed |
 | Owner | Architecture and engineering |
 | Approver | Project maintainer |
@@ -22,13 +22,15 @@ Start with a Cobit-owned monorepo for portal, BFF, catalogue, adapters, verifica
 ~~~text
 Cobit/
 ├── apps/
-│   └── portal/
+│   ├── portal/
+│   └── model-hub/
 ├── modules/
 │   ├── forge-adapter/
 │   ├── discover-catalogue/
 │   ├── community-adapter/
 │   ├── news-feed/
 │   ├── ai-adapter/
+│   ├── model-hub-provider/
 │   ├── security-evidence/
 │   ├── identity-policy/
 │   └── integrations/
@@ -65,6 +67,7 @@ This structure is a proposal; module boundaries must follow accepted architectur
 - News-feed module owns platform/application post metadata and subscription logic; it does not become a second store for full chat histories.
 - Rust services are isolated under a clearly named workspace/module boundary and are introduced only with an approved need; TypeScript remains the portal/BFF language.
 - AI adapter cannot call privileged platform operations without policy approval.
+- Model Hub provider accepts only validated model IDs and immutable revisions; the download route constructs a fixed provider URL and never proxies or executes binary files.
 - Scanner adapters return evidence; they do not decide user authorization.
 - Dafny models do not import runtime application code; traceability is explicit.
 - Circular module dependencies are prohibited unless an ADR justifies an exception.
@@ -82,11 +85,13 @@ CI checks formatting, types, linting, dependency direction, secret leakage, lice
 - [Architecture](04-architecture-and-system-design-specification.md)
 - [Technical](05-technical-specification.md)
 - [Data and Interface](06-data-and-interface-specification.md)
+- [AI Model Hub](../ai/model-hub-specification.md)
 - [QA](08-testing-and-verification-specification.md)
 
 ## 8. Change history
 
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
+| 0.3.0 | 2026-12-30 | Project maintainer | Add AI Model Hub app and provider adapter boundaries | Proposed |
 | 0.2.0 | 2026-12-30 | Project maintainer | Add community/news modules and language ownership boundaries | Proposed |
 | 0.1.0 | 2026-12-30 | Project maintainer | Initial software structure | Proposed |

@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | COBIT-SS-01 |
-| Version | 0.2.0 |
+| Version | 0.3.0 |
 | Status | Proposed |
 | Owner | Product authority / project maintainer |
 | Approver | Project maintainer |
@@ -26,6 +26,7 @@ In scope:
 - Cobit Discover with beginner guides, curated collections and clear next steps;
 - user-created communities with channels, membership, roles and moderation;
 - a platform-wide News feed and an application/project-specific News section on each project page;
+- AI model discovery, metadata inspection and user-directed model downloads through external model hubs, beginning with Hugging Face;
 - AI coding assistance using an integrated open-source agent;
 - security scanning and supply-chain metadata using established tools;
 - API, OAuth application, plugin and MCP integration points.
@@ -34,6 +35,7 @@ Out of scope for the initial release:
 - writing a new Git protocol implementation or Git object database;
 - building a new general-purpose CI runner from scratch;
 - training or hosting a proprietary foundation model;
+- executing or providing inference for downloaded third-party model weights in the initial Model Hub slice;
 - claiming that an external antivirus product can secure the hosted forge;
 - automatically running every submitted marketplace project;
 - guaranteeing compatibility with every GitHub-specific feature or Actions workflow.
@@ -74,6 +76,8 @@ COBIT-PROD-008: A user must be able to create, discover, join and moderate commu
 
 COBIT-PROD-009: Cobit must provide both a platform-wide News feed and a dedicated News section on each application/project page. News scope, author identity and source provenance must be visible.
 
+COBIT-PROD-010: A user must be able to discover public AI models, inspect their upstream metadata and download selected files at an immutable revision without Cobit executing or hosting the model files.
+
 ## 5. Success measures
 
 Initial targets are proposed for later validation: a first-time user can complete a guided starter-project flow without external assistance; a listing page explains what the item does and what happens after each primary action; a repository can be created, cloned, changed and reviewed end-to-end; marketplace publication and removal are auditable; no untrusted workflow executes on a persistent shared runner; core journeys remain usable when optional AI or search services are unavailable.
@@ -107,5 +111,6 @@ See [Architecture](04-architecture-and-system-design-specification.md), [Require
 
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
+| 0.3.0 | 2026-12-30 | Project maintainer | Add AI Model Hub discovery and revision-pinned downloads | Proposed |
 | 0.2.0 | 2026-12-30 | Project maintainer | Expand product scope to communities and platform/application news | Proposed |
 | 0.1.0 | 2026-12-30 | Project maintainer | Initial product specification | Proposed |
