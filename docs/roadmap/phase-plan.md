@@ -34,9 +34,23 @@ The project is specification-first and OSS-integration-first. Each phase has a d
 
 ## 3. MVP boundary
 
-The MVP should focus on Forgejo integration; Cobit sign-in/onboarding and a clean portal shell; repository create/import and basic collaboration; Cobit Discover catalogue and starter-template creation; safe, explainable listing metadata and publisher workflow; AI model search and revision-pinned upstream downloads; a first-class Community text-chat experience through a selected OSS adapter; platform News and application/project News pages; basic CI status display; and minimum platform controls, backups and monitoring.
+The MVP feature set comprises Forgejo integration; Cobit sign-in/onboarding and portal shell; repository create/import and core collaboration; the Discover catalogue and starter-template creation; source-derived and publisher-submitted listing workflows; AI model discovery and revision-pinned upstream downloads; first-class Community text communication through an approved OSS adapter; Platform News, project News and a separate Following view; and basic CI workflow status/log integration.
 
-AI execution and managed marketplace app deployment should follow after the runner and isolation baseline is proven. Voice/video community features remain later scope until the text-chat service, moderation and privacy model are reliable.
+### 3.1 MVP completion and release gate
+
+Phase numbers identify work packages and dependencies; they do not require every post-MVP work package to finish before the MVP proof subset can be verified. Phase 12 obligations may be completed incrementally as the corresponding MVP capability is implemented.
+
+The MVP is **feature-complete** only when the following deliverables have passed their phase exit gates:
+- Phases 00–06: approved product/architecture baseline, Forgejo integration, portal foundation, core collaboration, Discover, AI Model Hub, Communities and News/Following.
+- Phase 07: workflow-status/log integration and runner execution only after the isolated-runner controls in the Phase 07 exit gate pass. Read-only status display alone does not authorize untrusted workflow execution.
+- Phase 12 MVP proof subset: independently reviewed Dafny obligations for access-control/tenant boundaries, listing publication/withdrawal, community-role isolation and revocation, News publication/scope confidentiality, agent-approval policy if any AI execution is enabled, and runner capability isolation if CI jobs execute. Each proof requires a model-to-code mapping and runtime tests.
+- Phase 13 production qualification: deployable pinned components, health/observability, encrypted backups, successful restore exercise, upgrade/rollback procedure, incident contacts and maintainer release approval.
+
+The MVP is not production-ready merely because the UI phases pass. A hosted production release MUST satisfy every item above and every applicable Must requirement. A self-hosted preview may be labelled experimental only when its missing operational/security gates are prominently documented and execution capabilities remain disabled where isolation is unproven.
+
+### 3.2 Explicitly outside the MVP
+
+Phases 08–11 add the expanded security-evidence pipeline, advanced identity/organization administration, AI coding-agent execution and the general plugin/MCP ecosystem. These may follow the MVP, except that their security-critical controls become mandatory before the corresponding capability is enabled. Voice/video community features and managed marketplace application deployment remain later scope.
 
 ## 4. Pull-request policy
 

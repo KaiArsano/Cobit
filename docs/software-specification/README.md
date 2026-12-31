@@ -37,6 +37,7 @@ All specifications in this baseline are proposals until reviewed and explicitly 
 
 - [OSS selection matrix](../architecture/oss-selection-matrix.md)
 - [Cobit Discover marketplace](../marketplace/cobit-discover-specification.md)
+- [Normative publisher listing manifest v1.0.0](../marketplace/schemas/cobit-listing-manifest-v1.schema.json)
 - [Community platform](../community/community-platform-specification.md)
 - [News and updates](../news/news-and-updates-specification.md)
 - [Language and proof-tool baseline](../architecture/language-and-proof-baseline.md)

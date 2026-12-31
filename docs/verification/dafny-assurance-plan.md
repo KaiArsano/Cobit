@@ -73,7 +73,8 @@ A proof is accepted only after successful verification, independent inspection o
 - [Security and privacy](../software-specification/07-security-and-privacy-specification.md)
 - [Community platform](../community/community-platform-specification.md)
 - [News and updates](../news/news-and-updates-specification.md)
-- [Language and proof-tool baseline](../architecture/language-and-proof-baseline.md)\n- [AI Model Hub](../ai/model-hub-specification.md)
+- [Language and proof-tool baseline](../architecture/language-and-proof-baseline.md)
+- [AI Model Hub](../ai/model-hub-specification.md)
 
 ## 9. References
 
@@ -84,5 +85,6 @@ A proof is accepted only after successful verification, independent inspection o
 
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
-| 0.3.0 | 2026-12-30 | Project maintainer | Add immutable model-download policy proof target | Proposed |\n| 0.2.0 | 2026-12-30 | Project maintainer | Add community authorization and News publication proof targets | Proposed |
+| 0.3.0 | 2026-12-30 | Project maintainer | Add immutable model-download policy proof target | Proposed |
+| 0.2.0 | 2026-12-30 | Project maintainer | Add community authorization and News publication proof targets | Proposed |
 | 0.1.0 | 2026-12-30 | Project maintainer | Initial Dafny assurance plan | Proposed |

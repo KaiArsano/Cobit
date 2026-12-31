@@ -28,7 +28,9 @@ Define data authority, shared interfaces and lifecycle rules so Cobit integrates
 
 | Entity | Important fields |
 |---|---|
-| MarketplaceListing | listing ID, type, slug, publisher ID, title, summary, source ref, version, licence, status |
+| ApplicationProject | canonical project ID, stable slug, display name, visibility, lifecycle state, canonical URL and creation/update timestamps |
+| ProjectSource | source ID, canonical project ID, provider, immutable provider repository ID, canonical source URL, default branch, source state and synchronization timestamps |
+| MarketplaceListing | listing ID, type, slug, optional canonical project ID, publisher ID, import origin, title, summary, source ref, version, licence state, status |
 | ListingRelease | listing ID, version, artifact/source digest, release time, manifest, evidence refs |
 | Publisher | user/organization ID, verification state, contact and policy acceptance |
 | Collection | ID, title, audience, category, item order, editorial owner |
@@ -40,26 +42,28 @@ Define data authority, shared interfaces and lifecycle rules so Cobit integrates
 | Community | community ID, owner, slug, visibility, chat-space reference, moderation state |
 | CommunityMembership | community ID, Cobit user ID, role, status, joined/revoked timestamps |
 | CommunityChannel | channel ID, community ID, chat-room reference, category, visibility |
-| NewsPost | post ID, scope type, scope ID, author/publisher, type, canonical URL, publication status |
+| CommunityProjectAssociation | association ID, community ID, canonical project ID, verification state, requested-by actor, verified-by actor, evidence reference, created/verified/revoked timestamps, revocation reason |
+| NewsPost | post ID, publication scope type (`platform` or `project`), scope ID (canonical project ID for project scope), author/publisher, type, canonical URL, publication status |
+
+`ApplicationProject` is the canonical identity for a project page. Discover listings that represent an application/project reference its `project_id`; non-project listing types may omit it. News, community associations, subscriptions and project-page URLs MUST use this canonical project ID rather than independently deriving identity from a mutable repository URL or listing slug. A project may have multiple upstream repository sources, represented by `ProjectSource` records linked to the canonical project identity.
 | NewsSource | source ID, source type, canonical URI, publisher identity, retrieval/publication timestamps |
 | NewsSubscription | user ID, scope type, scope ID, notification preferences |
 
 ## 4. Marketplace manifest
 
-A listing must be machine-readable. The manifest schema should support:
-- schema version and listing type;
-- stable listing ID and publisher;
-- plain-language description and supported audience;
-- source repository and immutable release reference;
-- licence identifier and licence file location;
-- platform/runtime requirements;
-- installation or usage mode;
-- requested capabilities/permissions;
-- artifacts and cryptographic digests;
-- documentation, screenshots and release notes;
-- optional SBOM, signatures and scan evidence references.
+The normative publisher-submitted manifest is [Cobit Listing Manifest v1.0.0](../marketplace/schemas/cobit-listing-manifest-v1.schema.json). Implementations MUST validate against that exact schema before accepting a publisher submission. It defines common identity, publisher, source, licence, display and artifact fields, plus category-specific `details` requirements.
 
-Manifests are untrusted input. Validate size, schema, URLs, identifiers and referenced artifacts before storage or display. Never trust a publisher-provided scan badge without checking its origin and subject digest.
+The schema applies to publisher-submitted listings. Automatically imported, unclaimed GitHub listings are source-derived catalogue records and MUST be labelled as imported/unclaimed; they are not fabricated publisher manifests. A verified publisher may later claim the listing and submit a manifest.
+
+Manifest compatibility policy:
+- An implementation MUST accept only a schema version for which it has a registered validator.
+- Unknown major versions MUST be rejected with an actionable error; they MUST NOT be silently interpreted as v1.
+- A new incompatible field or changed validation meaning requires a new major schema version and a new schema file.
+- Additive optional fields within a major version require a documented minor schema revision and updated compatibility tests.
+- Unknown fields are rejected by the v1 schema, except values placed inside the explicitly reserved `extensions` object.
+- Invalid URLs, untrusted digests, oversized documents and unavailable or mutable source references MUST be rejected or flagged under the publication policy.
+
+Manifests are untrusted input. Validate size, schema, URLs, identifiers and referenced artifacts before storage or display. Never trust a publisher-provided scan badge without checking its origin and subject digest. The schema validates structure, not ownership, truthfulness, licensing rights or artifact safety; those require separate checks.
 
 ## 5. GitHub catalogue adapter
 
@@ -101,7 +105,7 @@ Private repositories, issues, pull requests, community spaces and AI context mus
 
 ## 8. Verification and acceptance
 
-Test schema validation, authorization, tenant isolation, webhook signature verification, replay handling, duplicate event handling, stale evidence, listing withdrawal, data export and deletion.
+Test every publisher manifest against the versioned JSON Schema, including a valid example for every listing type, missing category-required fields, invalid commit/digest formats, unknown schema versions, unexpected fields, unsupported extensions and oversized input. Test authorization, tenant isolation, webhook signature verification, replay handling, duplicate event handling, stale evidence, listing withdrawal, data export and deletion. Test community-project association verification, revocation and duplicate prevention. Test that News project scopes resolve only through the canonical `ApplicationProject` identity.
 
 ## 9. Related documents
 

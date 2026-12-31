@@ -33,7 +33,7 @@ Proposed top-level areas:
 - AI Workspace: connected coding-agent sessions and reviewable changes.
 - Organizations: members, permissions and administration.
 - Communities: user-created spaces, channel navigation, membership and moderation.
-- News: platform-wide announcements and followed project updates.
+- News: platform-wide announcements and explicitly featured project updates, with a separate personalized Following view for projects the user follows.
 
 ## 4. First-time experience
 

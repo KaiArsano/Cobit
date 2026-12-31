@@ -16,7 +16,7 @@ Cobit provides one coherent News system with two primary scopes:
 1. **Platform News** — updates about Cobit itself and platform-wide notices.
 2. **Application News** — a dedicated News section on each application or project page, containing updates about that specific application/project.
 
-This is not two independent systems. It is one publication and feed model with different scopes and filters. A post can be visible in more than one feed while retaining one canonical identity, author and publication history.
+This is one publication model with two publication scopes and a separate personalized aggregation. The publication scopes are Platform and Application/Project. The Following view is a user-specific aggregation of posts the user is authorized to see; it is not a publication scope and does not change a post's canonical scope. A post can appear in multiple views while retaining one canonical identity, author and publication history.
 
 ## 2. Distinguish News from adjacent features
 
@@ -35,13 +35,13 @@ A chat message, pull request, release note or external article must not be silen
 
 ### 3.1 Platform News
 
-The platform-wide News page includes:
-- latest Cobit announcements;
-- updates from applications/projects the user follows;
-- important release and security-advisory references;
-- clearly attributed external coverage or research selected for the platform feed.
+The Platform News view includes:
+- latest Cobit announcements and platform operational notices;
+- application/project posts whose publisher explicitly authorized Platform distribution;
+- important release and security-advisory references selected for Platform distribution;
+- clearly attributed external coverage or research selected by Cobit editorial staff.
 
-The initial interface may provide **All**, **Announcements**, **Following** and **Releases** filters. Sorting defaults to newest first, with pinned official notices clearly marked and their publication dates preserved.
+Following is a separate personalized view. It aggregates authorized updates from projects the user follows, while preserving each item's original application/project scope and provenance. Following a project MUST NOT publish or promote its posts to Platform News. The interface may provide **Platform**, **Announcements**, **Following** and **Releases** views. Sorting defaults to newest first, with pinned official notices clearly marked and their publication dates preserved.
 
 ### 3.2 Application News
 
@@ -53,7 +53,7 @@ An application News page may contain maintainer announcements, release-derived u
 
 ### 3.3 Distribution across feeds
 
-Every post has one canonical post ID and one or more explicit scopes. An application-scoped post appears in its application News page. It appears in Platform News only when the author/editor explicitly selects platform distribution or a Cobit editorial process features it. A post is not duplicated just because it appears in both feeds.
+Every post has one canonical post ID and one or more explicit publication scopes. An application/project-scoped post appears in that project's News page. It appears in Platform News only when an authorized publisher explicitly selects Platform distribution or a Cobit editorial process features it. It may appear in a user's Following view when the user follows the project and is authorized to read it. Following is a query/filter over canonical posts, not a write to the post's publication scopes. A post is not duplicated just because it appears in multiple views.
 
 ## 4. Content types and provenance
 
@@ -111,7 +111,8 @@ Paid placement, sponsored content or promotional ranking is not part of the init
 Cobit PostgreSQL is authoritative for Cobit News posts, scopes, publisher links, publication state, source provenance, subscriptions and delivery status. Forgejo/GitHub remains authoritative for upstream releases and repositories. The community chat provider remains authoritative for chat messages.
 
 The News API must support:
-- list by platform or application/project scope;
+- list by Platform or canonical application/project publication scope;
+- retrieve a personalized Following aggregation by authenticated user and followed-project set, with authorization rechecked for every post;
 - list by content type and publication state;
 - retrieve a post by canonical ID;
 - publish, edit, pin, withdraw and moderate under role checks;
@@ -129,7 +130,9 @@ Private project announcements must inherit the visibility of their project and m
 
 ## 10. MVP acceptance criteria
 
-- The platform has a News landing page for platform-wide updates.
+- The Platform News landing page contains only platform-scoped or explicitly featured items.
+- The Following view aggregates followed-project items without changing their publication scope.
+- Following a project does not itself cause its items to appear in Platform News.
 - Every application/project page has a dedicated News section with a stable URL.
 - A project-scoped post appears in that project's News feed.
 - A post appears in the global feed only when its scope or editorial status authorizes it.

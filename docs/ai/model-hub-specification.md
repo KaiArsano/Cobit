@@ -4,7 +4,8 @@
 |---|---|
 | Document ID | COBIT-AI-MODEL-HUB-001 |
 | Version | 0.1.0 |
-| Status | Proposed implementation slice |
+| Status | Proposed |
+| Delivery classification | Standalone implementation slice; portal integration pending |
 | Owner | AI integration and Discover engineering |
 | Scope | Public model discovery, inspection and user-directed downloading |
 

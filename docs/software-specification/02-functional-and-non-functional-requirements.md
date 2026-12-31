@@ -42,7 +42,8 @@ Define user-visible behaviour and quality constraints. Forgejo-native features a
 
 - COBIT-FR-030: Visitors MUST be able to browse listings without first creating a repository.
 - COBIT-FR-031: Listings MUST support categories, search, filters, collections and plain-language descriptions.
-- COBIT-FR-032: Each listing MUST show publisher, source repository, licence, release/version, platform requirements and available evidence.
+- COBIT-FR-032: Each listing MUST show publisher, source repository, licence state, applicable version/revision information, applicable platform/runtime requirements and available evidence. A field that is not meaningful for a listing category MUST be marked not applicable or omitted under that category's schema; the UI MUST NOT invent a value.
+- COBIT-FR-039: Listing metadata MUST be validated against a versioned, category-aware manifest schema for publisher-submitted listings. Automatically imported, unclaimed listings MUST be identified as source-derived records and MUST NOT be represented as publisher-submitted manifests.
 - COBIT-FR-033: Listing actions MUST state what will happen: view source, use a template, open a demo, connect an integration, or deploy to an approved sandbox.
 - COBIT-FR-034: A user MUST be able to create a repository from an approved starter template through a guided flow.
 - COBIT-FR-035: Publishers MUST be able to submit, update, suspend and withdraw listings under review policy.
@@ -69,12 +70,12 @@ Define user-visible behaviour and quality constraints. Forgejo-native features a
 
 ### 2.7 News and project updates
 
-- COBIT-FR-060: Cobit MUST provide a platform-wide News feed for Cobit announcements and explicitly selected platform updates.
+- COBIT-FR-060: Cobit MUST provide Platform News for Cobit announcements and application/project items explicitly authorized for Platform distribution. Following a project MUST NOT automatically add its posts to Platform News.
 - COBIT-FR-061: Every application/project page MUST provide a dedicated News section with a stable project-specific URL.
 - COBIT-FR-062: News items MUST distinguish Cobit announcements, verified maintainer updates, release-derived updates, community contributions and external publications.
 - COBIT-FR-063: A post shown in both platform and application feeds MUST retain one canonical identity and publication history.
-- COBIT-FR-064: Users MUST be able to follow applications/projects and manage News notification preferences.
-- COBIT-FR-065: Private project News MUST remain private across feeds, search, caches and notifications.
+- COBIT-FR-064: Users MUST be able to follow applications/projects and manage News notification preferences. A separate Following view MUST aggregate authorized posts from followed projects without changing their canonical publication scope.
+- COBIT-FR-065: Private project News and private community metadata/content MUST remain private across feeds, search, caches, previews and notifications.
 
 ### 2.8 AI Model Hub
 
@@ -102,7 +103,7 @@ Define user-visible behaviour and quality constraints. Forgejo-native features a
 - COBIT-NFR-012 Recoverability: backups and restore procedures must be tested, not merely configured.
 - COBIT-NFR-013 Community safety: user-generated content workflows must include rate limits, reporting, moderation and auditable scoped permissions.
 - COBIT-NFR-014 Content provenance: News items must preserve canonical source, author, scope, publication time and edit/withdrawal history.
-- COBIT-NFR-015 Feed confidentiality: private project/community content must not leak through indexing, caching, notification or global-feed paths.
+- COBIT-NFR-015 Feed confidentiality: private project News and private community metadata/content must not leak through indexing, caching, notification, preview, Following or Platform-feed paths.
 - COBIT-NFR-016 Model provenance: model downloads must retain the upstream provider identity and immutable revision.
 - COBIT-NFR-017 Download boundary: large model files should transfer directly from the upstream provider; Cobit must not become an untrusted model-execution environment.
 

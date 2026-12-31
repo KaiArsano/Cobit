@@ -51,6 +51,10 @@ The first release supports text messages, threaded replies, mentions, reactions,
 
 An application maintainer can associate an application page with a community after proving control of the relevant application/project or completing an approved maintainer-verification process. The application page displays a **Community** section with the official link and any public support channels. A generic community link is never represented as official without verification.
 
+### 3.5 Canonical project identity and association
+
+Application/project pages use the canonical `ApplicationProject` identity defined in the Data and Interface specification. A community-to-project link is a separate many-to-many association: one community may support multiple projects, and one project may link to multiple communities. The association record MUST identify the community and canonical project IDs, its verification state, requesting and verifying actors, evidence reference, timestamps and any revocation details. A mutable repository name or URL MUST NOT be the association's primary key. Only a verified, non-revoked association may be labelled an **official project community**. Verification establishes the association under Cobit's process; it does not grant repository or organization permissions.
+
 ## 4. Functional requirements
 
 - COBIT-COM-001: A user MUST be able to create a public, private or invite-only community, subject to platform eligibility and abuse controls.
@@ -101,7 +105,7 @@ Treat messages, profile fields, links, images and files as untrusted user-genera
 
 Community owners must publish understandable rules. Cobit must provide an accessible path to report harassment, impersonation, spam, dangerous content or privacy violations. Do not disclose private membership lists or private channel activity on public application pages. Do not use private community messages to train or personalize AI agents by default.
 
-Removal from a community must revoke Cobit-mediated access promptly. Provider synchronization failures must be visible to operators and retried safely. Moderator actions must be scoped and attributable; no single community moderator may change platform-wide account permissions.
+Removal from a community MUST deny access at the Cobit authorization boundary immediately after the membership state change is committed. The proposed service target for a healthy chat provider is provider-side membership revocation within **60 seconds** of the committed removal; this is a maximum propagation target, not a best-effort average. Provider synchronization failures MUST leave the association in `revocation_pending`, deny all Cobit-mediated access, stop issuing new provider credentials/capabilities for that membership, alert operators and retry idempotently. The system MUST NOT report revocation as complete until the provider confirms it. If provider-side revocation cannot be confirmed, the community integration MUST fail closed for the affected private channel(s) and surface the unresolved state to operators. The 60-second target does not apply while the provider is unavailable; the system must expose that exception rather than claim completion. Moderator actions must be scoped and attributable; no single community moderator may change platform-wide account permissions.
 
 ## 8. Application page integration
 
@@ -119,7 +123,9 @@ The application **News** section remains a structured project feed. A message in
 - A user can discover and join a public community without joining a repository.
 - An authorized owner can appoint a moderator with community-only permissions.
 - An ordinary member cannot change owner settings or moderate outside their authority.
-- Removing a member revokes their access to Cobit-managed community channels within the documented synchronization target.
+- Removing a member is denied at the Cobit boundary immediately and triggers provider revocation within 60 seconds while the provider is healthy.
+- If provider synchronization fails, the membership remains `revocation_pending`, new access is denied and provider revocation retries are observable and auditable.
+- The system does not report provider-side revocation complete until confirmed.
 - A report can be submitted, reviewed and resolved with an auditable outcome.
 - Private community metadata and messages are not exposed on public application pages.
 - Provider outages do not grant extra permissions or corrupt membership state.
