@@ -1,6 +1,6 @@
 export const HUB_ORIGIN = "https://huggingface.co";
 const MODEL_SEGMENT = /^[A-Za-z0-9][A-Za-z0-9._-]{0,95}$/;
-const REVISION_SHA = /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/i;
+const REVISION_SHA = /^[a-f0-9]{40}$/i;
 
 export interface ModelCardData {
   license?: string | null;
@@ -97,6 +97,31 @@ export function modelLicense(model: HuggingFaceModel): string | null {
 
 export function isGatedModel(model: HuggingFaceModel): boolean {
   return model.gated === true || model.gated === "auto" || model.gated === "manual";
+}
+
+export function modelLicensePresentation(model: HuggingFaceModel): { label: string; notice: string | null } {
+  const license = modelLicense(model);
+  return {
+    label: license ?? "No licence detected",
+    notice: license
+      ? null
+      : "No licence detected. Repository visibility does not grant permission to reuse, modify or redistribute this model. Review its original model card and terms.",
+  };
+}
+
+export function modelAccessPresentation(model: HuggingFaceModel): {
+  isGated: boolean;
+  label: string;
+  notice: string | null;
+} {
+  const isGated = isGatedModel(model);
+  return {
+    isGated,
+    label: isGated ? "Access gated on Hugging Face" : "Public repository",
+    notice: isGated
+      ? "This model has access restrictions. Obtain access from its publisher on Hugging Face and use your own authorized browser or CLI session. Cobit does not collect or store Hub access tokens."
+      : null,
+  };
 }
 
 export function fileSafetyNote(filePath: string): "safetensors" | "pickle-risk" | "ordinary" {

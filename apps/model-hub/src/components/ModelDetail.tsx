@@ -7,8 +7,8 @@ import {
   fileSafetyNote,
   formatBytes,
   formatCount,
-  isGatedModel,
-  modelLicense,
+  modelAccessPresentation,
+  modelLicensePresentation,
 } from "@/lib/huggingface";
 
 function fileDownloadHref(owner: string, repo: string, revision: string, path: string): string {
@@ -97,7 +97,8 @@ export function ModelDetail({ owner, repo }: { owner: string; repo: string }) {
     const rank = (file: ModelFile) => file.path.toLowerCase().endsWith(".safetensors") ? 0 : 1;
     return rank(a) - rank(b) || a.path.localeCompare(b.path);
   }), [files]);
-  const license = model ? modelLicense(model) : null;
+  const licensePresentation = model ? modelLicensePresentation(model) : null;
+  const accessPresentation = model ? modelAccessPresentation(model) : null;
   const hasSafetensors = (model?.safetensors?.total ?? 0) > 0 || orderedFiles.some((file) => file.path.toLowerCase().endsWith(".safetensors"));
   const command = model?.sha
     ? "hf download " + modelId + " --revision " + model.sha + " --local-dir ./" + repo.replace(/[^A-Za-z0-9._-]/g, "-")
@@ -138,7 +139,6 @@ export function ModelDetail({ owner, repo }: { owner: string; repo: string }) {
   if (error && !model) return <div className="page-shell"><div className="notice notice-error" role="alert">{error}</div><Link href="/">← Back to models</Link></div>;
   if (!model) return null;
 
-  const gated = isGatedModel(model);
   return (
     <div className="page-shell">
       <div className="breadcrumbs"><Link href="/">AI Models</Link><span>/</span><span>{modelId}</span></div>
@@ -158,15 +158,15 @@ export function ModelDetail({ owner, repo }: { owner: string; repo: string }) {
           <span>{model.pipeline_tag?.replaceAll("-", " ") ?? "Task not specified"}</span>
         </div>
         <div className="tag-row">
-          <span className={gated ? "pill pill-warn" : "pill"}>{gated ? "Access gated on Hugging Face" : "Public repository"}</span>
-          <span className="tag">{license ?? "No licence detected"}</span>
+          <span className={accessPresentation?.isGated ? "pill pill-warn" : "pill"}>{accessPresentation?.label}</span>
+          <span className="tag">{licensePresentation?.label ?? "No licence detected"}</span>
           {model.library_name && <span className="tag">{model.library_name}</span>}
           {model.lastModified && <span className="tag">Updated {new Date(model.lastModified).toLocaleDateString()}</span>}
         </div>
       </section>
 
-      {!license && <div className="notice notice-warn"><strong>No licence detected.</strong> Repository visibility does not grant permission to reuse, modify or redistribute this model. Review its original model card and terms.</div>}
-      {gated && <div className="notice notice-warn">This model has access restrictions. You must obtain access from its publisher on Hugging Face and use your own authorized browser or CLI session. Cobit does not collect or store Hub access tokens.</div>}
+      {licensePresentation?.notice && <div className="notice notice-warn">{licensePresentation.notice}</div>}
+      {accessPresentation?.notice && <div className="notice notice-warn">{accessPresentation.notice}</div>}
       {!hasSafetensors && <div className="notice notice-warn">No Safetensors weights were reported in the current model metadata or loaded file list. Review the file formats carefully before loading model weights.</div>}
       {error && <div className="notice notice-error" role="alert">{error}</div>}
 
