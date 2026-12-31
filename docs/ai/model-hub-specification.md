@@ -4,7 +4,8 @@
 |---|---|
 | Document ID | COBIT-AI-MODEL-HUB-001 |
 | Version | 0.1.0 |
-| Status | Proposed implementation slice |
+| Status | Proposed |
+| Delivery classification | Standalone implementation slice; portal integration pending |
 | Owner | AI integration and Discover engineering |
 | Scope | Public model discovery, inspection and user-directed downloading |
 
@@ -20,7 +21,7 @@ The first implementation is a standalone Next.js vertical slice under apps/model
 - Filter by a bounded set of common model tasks and sort by downloads, likes or last update.
 - Display publisher, task, library, model size, 30-day downloads, likes, licence, gating state and last update where upstream metadata provides them.
 - Display the upstream model identifier and link to its canonical Hugging Face page.
-- Resolve the model's current immutable commit SHA and list repository files at that revision.
+- Resolve the model's current immutable **40-character hexadecimal Git commit SHA** and list repository files at that revision. A 64-character SHA-256 digest describes file content and MUST NOT be accepted as a repository commit revision.
 - Download an individual file by redirecting the browser to the upstream resolve/revision/path URL.
 - Generate a Hugging Face CLI command pinned to the resolved commit SHA for users who need a complete repository snapshot.
 - Prefer and visually identify Safetensors files; warn about common pickle-based weight extensions.
@@ -31,7 +32,7 @@ The MVP does not host model binaries, proxy large downloads, execute or load mod
 
 ## 4. Provider adapter and data flow
 
-The server-side provider adapter calls the public Hugging Face Hub API over HTTPS. The provider origin is fixed to https://huggingface.co; browser-supplied URLs are never fetched by the server. Public model metadata is cached for short bounded intervals. File listings are resolved against a commit SHA rather than an unpinned branch.
+The server-side provider adapter calls the public Hugging Face Hub API over HTTPS. The provider origin is fixed to https://huggingface.co; browser-supplied URLs are never fetched by the server. Public model metadata is cached for short bounded intervals. File listings are resolved against a provider commit identifier rather than an unpinned branch. For the Hugging Face Git-backed provider, the commit identifier MUST be exactly 40 hexadecimal characters. A 64-character SHA-256 digest is content-integrity metadata, not a repository revision.
 
 Individual-file downloads use an application route that validates the model identifier, full commit revision and repository-relative path, then returns a temporary redirect to a URL constructed on the official Hub origin. Large bytes do not pass through Cobit's application server. A complete snapshot is made available as a copyable hf download command with --revision pinned to the same immutable SHA.
 
@@ -44,7 +45,7 @@ Individual-file downloads use an application route that validates the model iden
 | GET /api/models/{owner}/{repo}/files?revision={sha}&cursor= | List files at an immutable revision |
 | GET /api/models/{owner}/{repo}/download?revision={sha}&path= | Validate request and redirect directly to the upstream file |
 
-Search limit, task and sort values are bounded. Model IDs, file paths, cursors and full revision hashes are validated. The download redirect can target only the fixed Hugging Face origin.
+Search limit, task and sort values are bounded. Model IDs, file paths, cursors and Hugging Face 40-hex commit revisions are validated. File-content SHA-256 digests are represented separately and are never accepted in the revision parameter. The download redirect can target only the fixed Hugging Face origin.
 
 ## 6. Metadata and licence semantics
 
@@ -71,7 +72,7 @@ Users are directed to inspect the publisher, model card, revision, file format, 
 - A user can search and filter publicly discoverable models.
 - A model page displays upstream provenance and licence status without presenting metadata as independently verified.
 - Files are listed for the resolved immutable revision.
-- A file download request rejects path traversal, invalid model IDs and non-hash revisions.
+- A file download request rejects path traversal, invalid model IDs, mutable refs and every revision that is not exactly a 40-character hexadecimal Git commit SHA.
 - The generated download redirect always targets huggingface.co and is pinned to the resolved revision.
 - The complete-snapshot command includes that revision hash.
 - Safetensors and common pickle-based formats receive distinct UI treatment.

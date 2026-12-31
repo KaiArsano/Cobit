@@ -4,7 +4,8 @@
 |---|---|
 | Document ID | COBIT-DISCOVER-001 |
 | Version | 0.4.0 |
-| Status | Proposed; core differentiator |
+| Status | Proposed |
+| Product role | Core differentiator upon approval |
 | Owner | Product and marketplace |
 | Approver | Project maintainer |
 | Scope | Discovery, publishing and guided use of applications and developer resources |
@@ -26,6 +27,22 @@ A repository is a source-code container. A marketplace listing is a human-readab
 - Workflows: reusable CI pipelines and project automation recipes.
 - Learning kits: guided projects, tutorials and exercises that lead to an actual repository.
 
+### 2.1 Category-specific metadata
+
+The common listing fields are shared, but the following category metadata is mandatory where the category applies. The normative publisher-manifest contract is [Cobit Listing Manifest v1.0.0](schemas/cobit-listing-manifest-v1.schema.json). Automatically imported, unclaimed source listings are not publisher manifests and must be labelled separately.
+
+| Listing type | Category-specific required metadata | Values that must not be inferred |
+|---|---|---|
+| Application | Delivery type (web, desktop, mobile or self-hosted) and at least one documented use/distribution route | Supported OS/architecture or installer status without publisher or reviewed evidence |
+| Starter project | Immutable template source and repository-relative template path | Framework/runtime compatibility not declared by the template |
+| Developer tool | At least one distribution channel or documented source-build route | Installability or platform support based only on a repository language |
+| Integration | Declared capability/permission set and connection method | OAuth scopes or network access not explicitly declared |
+| AI tool | Tool kind, declared capabilities and execution boundary | Trustworthiness or safety based on publisher identity alone |
+| AI model | Provider, canonical model ID, immutable provider revision, task where supplied, file formats and gated-access state | Conventional application version, reuse licence or inference compatibility when upstream metadata does not establish it |
+| Workflow | Workflow format, source path and requested permissions | Safe execution or runner compatibility based only on syntactic validity |
+| Learning kit | Learning outcomes and prerequisites/audience | Guaranteed learning outcomes or compatibility with unspecified tools |
+
+Fields that are inapplicable MUST be omitted or represented with an explicit `not_applicable` state where the UI needs to explain their absence. Missing upstream metadata MUST be represented as unknown/not provided, never guessed.
 ## 3. Main user journey
 
 1. Visitor opens Discover.
@@ -40,6 +57,8 @@ A repository is a source-code container. A marketplace listing is a human-readab
 
 Each listing includes:
 - name, category, summary and detailed description;
+
+The common presentation model is supplemented by the category-specific contract in Section 2.1. A listing MUST NOT be forced to display application-only metadata such as installers or operating-system compatibility when those fields are meaningless for the category;
 - intended user and skill level;
 - images/screenshots, demo link or preview where available;
 - publisher and ownership information;

@@ -4,7 +4,8 @@
 |---|---|
 | Document ID | COBIT-SS-07 |
 | Version | 0.4.0 |
-| Status | Proposed; mandatory baseline |
+| Status | Proposed |
+| Normative force | Mandatory upon approval |
 | Owner | Security authority / project maintainer |
 | Approver | Project maintainer |
 | Scope | Cobit services, forge, marketplace, CI, integrations, AI and data |

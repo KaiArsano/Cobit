@@ -39,7 +39,7 @@ This baseline is proposed. Pin exact versions after a compatibility spike. Do no
 
 ## 3. Language and proof-tool baseline
 
-The approved proposed baseline for Cobit-owned code is **Rust + TypeScript + SQL + Dafny**. This is a deliberately small core set; it is not a requirement to rewrite adopted upstream components in these languages.
+The proposed baseline for Cobit-owned code is **Rust + TypeScript + SQL + Dafny**. This is a deliberately small core set; it is not a requirement to rewrite adopted upstream components in these languages.
 
 The first AI Model Hub slice uses TypeScript for its user interface and server-side provider adapter. It does not require a Rust worker or persistent SQL tables for read-only model discovery and direct upstream downloads. Add those only when managed caching, resumable transfer, artifact verification or a measured workload justifies them.
 
