@@ -36,7 +36,7 @@ Model community ownership, scoped roles, membership, channel visibility, moderat
 Model platform and application/project scopes, publisher authority, publication state, visibility and feed distribution. Prove that only authorized publishers can create official posts, that an unclaimed imported project cannot issue a verified-maintainer announcement, and that private project News cannot be disclosed through a platform-wide feed under the modeled access rules.
 
 ### H. Model download policy
-Model a model-file request as a tuple of provider, model identifier, immutable revision, relative path and download action. Prove that invalid identifiers, mutable branch names and traversal paths are rejected, and that an accepted request cannot widen its provider origin or revision. The implementation must still test actual URL construction, redirects and provider responses.
+Model a model-file request as a tuple of provider, model identifier, immutable revision, relative path and download action. For the Hugging Face Git-backed provider, require an exactly 40-character hexadecimal commit SHA; model file SHA-256 digests are separate content-integrity values and are not valid revisions. Prove that invalid identifiers, mutable branch names, malformed revision lengths and traversal paths are rejected, and that an accepted request cannot widen its provider origin or revision. The implementation must still test actual URL construction, redirects and provider responses.
 
 ## 3. Proof obligations and evidence
 
