@@ -30,7 +30,7 @@ Open http://localhost:3000.
 ## Security boundaries
 
 - Public metadata is fetched server-side from the fixed https://huggingface.co origin. No arbitrary upstream URL is accepted from the browser.
-- Model identifiers, file paths and full commit revisions are validated before file listing or redirect.
+- Model identifiers and file paths are validated before file listing or redirect. Hugging Face Git commit revisions must be exactly 40 hexadecimal characters; a 64-character SHA-256 file digest is not a valid repository revision.
 - Downloads redirect directly to the upstream Hub. No model binary is executed, loaded, unpacked or stored by Cobit.
 - Gated models require the user's own authorization with Hugging Face. Use the official Hugging Face CLI or browser session on your own device when needed; Cobit does not request, collect or persist Hub tokens in this vertical slice.
 - Missing licence information is shown as missing; public visibility is not treated as permission to reuse the model.
@@ -39,12 +39,16 @@ Open http://localhost:3000.
 ## Verification
 
 ```bash
-npm test
-npm run typecheck
-npm run build
+npm run ci
 ```
 
-The test suite exercises model-ID validation, immutable revision validation, safe repository paths, download URL construction, file-format warning classification and size formatting.
+The `ci` script runs type checking, unit tests and the production build.
+
+The test suite exercises model-ID validation, 40-character immutable commit revision validation, rejection of 64-character content digests as revisions, safe repository paths, fixed-origin download URL construction, gated-access and missing-licence disclosures, provider outage/rate-limit handling, file-format warning classification and size formatting.
+
+## Dependency reproducibility
+
+Direct dependencies in `package.json` are exact version pins and the package manager is declared as npm 10.9.2. A `package-lock.json` is not yet committed, so the complete transitive dependency graph is not locked. This application MUST NOT be treated as a reproducible production build until a lockfile is generated with npm 10.9.2, committed, and verified using `npm ci`. The remaining lockfile step is an explicit release blocker, not an implied success.
 
 ## Current limitations
 
